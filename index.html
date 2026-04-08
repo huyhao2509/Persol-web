@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PersoWeb</title>
+    <title>Your Eyes - Kính Mắt Chính Hãng</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
     <link rel="stylesheet" href="asset/css/main.css">
+    <link rel="stylesheet" href="asset/css/features.css">
     <script src="https://kit.fontawesome.com/c9191b8c8a.js" crossorigin="anonymous"></script>
 </head>
 
@@ -20,10 +21,10 @@
 
             <nav class="header__navbar">
                 <ul class="header__navbar-list">
-                    <li><a href="default.asp">TRANG CHỦ</a></li>
-                    <li><a href="news.asp">GIỚI THIỆU</a></li>
-                    <li><a href="contact.asp">KÍNH MÁT</a></li>
-                    <li><a href="about.asp">
+                    <li><a href="index.html">TRANG CHỦ</a></li>
+                    <li><a href="index.html">GIỚI THIỆU</a></li>
+                    <li><a href="index.html">KÍNH MÁT</a></li>
+                    <li><a href="index.html">
                             GỌNG KÍNH
                             <i class="fa-solid fa-angle-down"></i>
                         </a>
@@ -33,24 +34,33 @@
                             <li><a href="">KHÁC</a></li>
                         </ul>
                     </li>
-                    <li><a href="about.asp">THÔNG TIN</a></li>
-                    <li><a href="about.asp">CỬA HÀNG</a></li>
-                    <li><a href="about.asp">LIÊN HỆ</a></li>
+                    <li><a href="index.html">THÔNG TIN</a></li>
+                    <li><a href="index.html">CỬA HÀNG</a></li>
+                    <li><a href="#contactSection">LIÊN HỆ</a></li>
                 </ul>
             </nav>
 
             <div class="header__navbar-links">
                 <ul class="list__unstyled">
-                    <li><a href="">
-                            <i class="fa-solid fa-magnifying-glass"></i></a>
+                    <li>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm...">
+                            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
                     </li>
-                    <li><a href="">
-                            <i class="fa-regular fa-heart"></i></a>
+                    <li>
+                        <a href="#" class="wishlist-link" title="Yêu thích">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="wishlist-badge">0</span>
+                        </a>
                     </li>
-                    <li><a href="">
-                            <i class="fa-solid fa-cart-shopping"></i></a>
+                    <li>
+                        <a href="#" class="cart-link" title="Giỏ hàng">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="cart-badge">0</span>
+                        </a>
                     </li>
-                    <li><a href="">
+                    <li><a href="#" title="Tài khoản">
                             <i class="fa-regular fa-user"></i></a>
                     </li>
                 </ul>
@@ -177,81 +187,46 @@
                     <h3 class="new-product">SẢN PHẨM MỚI</h3>
                     <h3 class="best-seller">BÁN CHẠY</h3>
                 </div>
+                
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Loại sản phẩm:</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">Tất cả</option>
+                            <option value="basic">Cơ bản</option>
+                            <option value="standard">Tiêu chuẩn</option>
+                            <option value="premium">Premium</option>
+                            <option value="ultra-premium">Ultra Premium</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="priceFilter">Giá:</label>
+                        <select id="priceFilter" class="filter-select">
+                            <option value="all">Tất cả giá</option>
+                            <option value="0-1000000">Dưới 1 triệu</option>
+                            <option value="1000000-5000000">1-5 triệu</option>
+                            <option value="5000000-10000000">5-10 triệu</option>
+                            <option value="10000000-100000000">Trên 10 triệu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sortFilter">Sắp xếp:</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="default">Mặc định</option>
+                            <option value="price-low">Giá tăng dần</option>
+                            <option value="price-high">Giá giảm dần</option>
+                            <option value="rating">Đánh giá cao nhất</option>
+                            <option value="new">Mới nhất</option>
+                        </select>
+                    </div>
+                    
+                    <button id="resetFiltersBtn" class="btn btn-secondary">Xóa bộ lọc</button>
+                </div>
+                
                 <div class="section-list-product">
-                    <!-- Product 1 -->
-                    <div class="product">
-                        <a href="Productdetail.html">
-                            <img src="/asset/img/chemi-double-aspheric-2.jpg" alt="Chemi UV RX">
-                            <p class="product-title">Tròng kính phân cực Chemi PolarCoat</p>
-                            <p class="price">6,930,000₫ - 9,000,000₫</p>
-                        </a>
-                    </div>
-                    <!-- Product 2 -->
-                    <div class="product">
-                        <img src="./asset/img/chemi-u10-trong-kinh-kiem-soat-can-thi-2.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">1,120,000₫ - 3,080,000₫</p>
-                    </div>
-                    <!-- Product 3 -->
-                    <div class="product">
-                        <img src="./asset/img/trong-kinh-chemi-polar-coat-1.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">720,000₫ - 1,080,000₫</p>
-                    </div>
-                    <!-- Product 4 -->
-                    <div class="product">
-                        <img src="./asset/img/003-1.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">12,720,000₫ - 40,080,000₫</p>
-                    </div>
-                    <!-- Product 5 -->
-                    <div class="product">
-                        <img src="./asset/img/807.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">520,000₫ - 880,000₫</p>
-                    </div>
-                    <!-- Product 6 -->
-                    <div class="product">
-                        <img src="./asset/img/BLX.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">1,720,000₫ - 4,080,000₫</p>
-                    </div>
-                    <!-- Product 7 -->
-                    <div class="product">
-                        <img src="./asset/img/C2-3.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">5,720,000₫ - 8,080,000₫</p>
-                    </div>
-                    <!-- Product 8 -->
-                    <div class="product">
-                        <img src="./asset/img/C1-2.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">12,720,000₫ - 78,080,000₫</p>
-                    </div>
-                    <!-- Product 9 -->
-                    <div class="product">
-                        <img src="./asset/img/JWW.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">10,720,000₫ - 40,080,000₫</p>
-                    </div>
-                    <!-- Product 10 -->
-                    <div class="product">
-                        <img src="./asset/img/003-1.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">1,820,000₫ - 4,080,000₫</p>
-                    </div>
-                    <!-- Product 11 -->
-                    <div class="product">
-                        <img src="./asset/img/003-1.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">1,000,000₫ - 4,080,000₫</p>
-                    </div>
-                    <!-- Product 12 -->
-                    <div class="product">
-                        <img src="./asset/img/807.jpg" alt="Chemi Double Aspheric">
-                        <p class="product-title">Tròng kính phi cầu 2 mặt – CHEMI Double Aspheric</p>
-                        <p class="price">2,000,000₫ - 4,080,000₫</p>
-                    </div>
                 </div>
             </div>
 
@@ -305,7 +280,16 @@
     </div>
 
 
-    <script src="index.js"></script>
+    <script src="asset/js/slider.js"></script>
+    <script src="asset/js/products.js"></script>
+    <script src="asset/js/cart.js"></script>
+    <script src="asset/js/wishlist.js"></script>
+    <script src="asset/js/modal.js"></script>
+    <script src="asset/js/filter.js"></script>
+    <script src="asset/js/contact.js"></script>
+    <script src="asset/js/checkout.js"></script>
+    <script src="asset/js/animations.js"></script>
+    <script src="asset/js/ui.js"></script>
 </body>
 
 </html>

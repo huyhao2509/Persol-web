@@ -475,3 +475,96 @@ body {
     font-size: 14px;
     margin-top: 20px;
 }
+
+/* ========== DETAIL PAGE POLISH ========== */
+:root {
+    --brand-primary: #1e3a8a;
+    --brand-accent: #2563eb;
+    --ink-strong: #1f2937;
+    --ink-soft: #6b7280;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border-soft: #e5e7eb;
+}
+
+body {
+    font-family: "Montserrat", "Nunito Sans", sans-serif;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    color: var(--ink-strong);
+}
+
+a,
+a:visited,
+.header__navbar a,
+.footer__section ul li a,
+.footer__section ul li a:visited {
+    text-decoration: none;
+}
+
+.header {
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.header__navbar-list a {
+    color: #334155;
+    border-radius: 999px;
+}
+
+.header__navbar-list a:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.product-info,
+.product-description {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.product-title {
+    color: #0f172a;
+}
+
+.product-price {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.product-type-badge {
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-add-to-cart,
+.btn-buy-now {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-add-to-cart {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+}
+
+.btn-add-to-cart:hover {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+}
+
+.btn-buy-now {
+    background: #0f172a;
+}
+
+.btn-buy-now:hover {
+    background: #1f2937;
+}

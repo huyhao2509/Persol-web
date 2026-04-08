@@ -351,6 +351,7 @@ body {
     font-weight: 700;
     background: -webkit-linear-gradient(#85ccff, #0A1C40);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     font-family: 'Montserrat', sans-serif;
     margin-bottom: 30px;
@@ -414,9 +415,6 @@ body {
     background-color: rgb(24, 73, 146);
     transform: translateY(-3px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-}
-
-.section__partner {
 }
 
 .section__partner-heading {

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trang chi tiết</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-    <link rel="stylesheet" href="asset/css/Product.css">
+    <link rel="stylesheet" href="asset/css/product.css">
     <script src="https://kit.fontawesome.com/c9191b8c8a.js" crossorigin="anonymous"></script>
 </head>
 
@@ -18,10 +18,10 @@
 
         <nav class="header__navbar">
             <ul class="header__navbar-list">
-                <li><a href="default.asp">TRANG CHỦ</a></li>
-                <li><a href="news.asp">GIỚI THIỆU</a></li>
-                <li><a href="contact.asp">KÍNH MÁT</a></li>
-                <li><a href="about.asp">
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="index.html">GIỚI THIỆU</a></li>
+                <li><a href="index.html">KÍNH MÁT</a></li>
+                <li><a href="index.html">
                         GỌNG KÍNH
                         <i class="fa-solid fa-angle-down"></i>
                     </a>
@@ -31,9 +31,9 @@
                         <li><a href="">KHÁC</a></li>
                     </ul>
                 </li>
-                <li><a href="about.asp">THÔNG TIN</a></li>
-                <li><a href="about.asp">CỬA HÀNG</a></li>
-                <li><a href="about.asp">LIÊN HỆ</a></li>
+                <li><a href="index.html">THÔNG TIN</a></li>
+                <li><a href="index.html">CỬA HÀNG</a></li>
+                <li><a href="index.html#contactSection">LIÊN HỆ</a></li>
             </ul>
         </nav>
 
@@ -57,7 +57,7 @@
 
     <div class="product-info">
         <div class="product-images">
-            <img src="./asset/img/C1-4 Product.jpg" alt="Tên sản phẩm" class="main-image">
+            <img src="./asset/img/C1-4 Product.jpg" alt="Ten san pham" class="main-image" id="detailMainImage">
             <div class="thumbnail-images">
                 <img src="./asset/img/003-1.jpg" alt="" class="thumbnail">
                 <img src="./asset/img/C2-1.jpg" alt="" class="thumbnail">
@@ -66,16 +66,17 @@
         </div>
 
         <div class="product-details">
-            <h1 class="product-title">Gọng Kính Cận Nam Cao Cấp REEMAN RM6322</h1>
-            <p class="product-price">1,600.000₫</p>
-            <p class="product-description-title">Gọng Nhựa Cao Cấp Reeman 63220.
+            <p class="product-type-badge" id="detailProductCategory">Tieu chuan</p>
+            <h1 class="product-title" id="detailProductTitle">Gong Kinh Can Nam Cao Cap REEMAN RM6322</h1>
+            <p class="product-price" id="detailProductPrice">1,600.000₫</p>
+            <p class="product-description-title" id="detailProductDescription">Gong Nhua Cao Cap Reeman 63220.
                 Mẫu gọng kính cận thời trang thiết kế từ vật liệu nhựa cao cấp mang lại độ nhẹ và độ bền cao cho người
                 sử dụng
             </p>
 
             <div class="button-group">
-                <button class="btn-add-to-cart">Thêm vào giỏ hàng</button>
-                <button class="btn-buy-now">Mua ngay</button>
+                <button class="btn-add-to-cart" id="detailAddToCart">Them vao gio hang</button>
+                <button class="btn-buy-now" id="detailBuyNow">Mua ngay</button>
             </div>
         </div>
     </div>
@@ -136,6 +137,12 @@
         <div class="footer__bottom">
             <p>&copy; 2024 Công ty của bạn. Tất cả các quyền được bảo lưu.</p>
         </div>
+
+    </footer>
+
+    <script src="asset/js/cart.js"></script>
+    <script src="asset/js/products.js"></script>
+    <script src="asset/js/product-detail.js"></script>
 
 
 </body>
