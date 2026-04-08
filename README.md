@@ -1,56 +1,54 @@
 # Persol-web
 
-Website ban kinh mat dung HTML, CSS, JavaScript thuan.
+Website bán kính mắt viết bằng HTML, CSS, JavaScript thuần.
 
-## Cau truc moi nhat
+## Cấu trúc hiện tại
 
-```
+```text
 Persol-web/
-	index.html
-	product-detail.html
-	README.md
-	asset/
-		css/
-			main.css
-			features.css
-			product.css
-		js/
-			slider.js
-			products.js
-			cart.js
-			wishlist.js
-			modal.js
-			filter.js
-			contact.js
-			checkout.js
-			animations.js
-			ui.js
-			product-detail.js
-		img/
-		font/
-	docs/
-		DEBUG_GUIDE.md
-		FEATURES.md
-		PROJECT_SUMMARY.md
-		SETUP_GUIDE.md
-		test.html
+  index.html
+  product-detail.html
+  README.md
+  asset/
+    css/
+      main.css
+      features.css
+      product.css
+    js/
+      slider.js
+      products.js
+      cart.js
+      wishlist.js
+      modal.js
+      filter.js
+      contact.js
+      checkout.js
+      animations.js
+      ui.js
+      product-detail.js
+    img/
+    font/
+  docs/
+    SETUP_GUIDE.md
 ```
 
-## Chay du an
+## Chạy dự án
 
-1. Mo thu muc trong VS Code.
-2. Dung Live Server mo `index.html`.
-3. Trang chi tiet: `product-detail.html?productId=1`.
+1. Mở thư mục dự án trong VS Code.
+2. Dùng Live Server mở `index.html`.
+3. Trang chi tiết mở theo mẫu: `product-detail.html?productId=1`.
 
-## Tinh nang chinh
+## Tính năng chính
 
-- Tim kiem, loc, sap xep san pham
-- Xem nhanh san pham bang modal
-- Gio hang, yeu thich, thanh toan
-- Form lien he
-- Trang chi tiet dong theo `productId`
+- Tìm kiếm, lọc, sắp xếp sản phẩm.
+- Modal xem nhanh sản phẩm.
+- Giỏ hàng và danh sách yêu thích.
+- Thanh toán cơ bản.
+- Form liên hệ.
+- Trang chi tiết theo `productId`.
 
-## Luu y
+## Ghi chú
 
-- Tat ca script da duoc chuyen sang `asset/js`.
-- Tat ca style da duoc chuan hoa trong `asset/css`.
+- Toàn bộ script đặt trong `asset/js`.
+- CSS chính nằm ở `asset/css`.
+- Hướng dẫn chi tiết xem thêm tại `docs/SETUP_GUIDE.md`.

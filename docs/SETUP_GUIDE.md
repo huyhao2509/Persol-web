@@ -1,359 +1,126 @@
-# HƯỚNG DẪN SỬ DỤNG & TÍCH HỢP
+# Hướng dẫn sử dụng nhanh
 
-## 📖 Giới thiệu chung
+Tài liệu này viết theo hướng dễ đọc, dễ làm theo, không rườm rà.
+Mục tiêu là giúp bạn chạy dự án ổn định và biết chỉnh các phần quan trọng.
 
-Dự án Your Eyes đã được phát triển thêm 7 tính năng chính với vanilla JavaScript:
+## 1) Chạy dự án
 
-1. **Giỏ hàng** - Quản lý sản phẩm mà khách hàng muốn mua
-2. **Yêu thích** - Lưu các sản phẩm yêu thích
-3. **Tìm kiếm & Lọc** - Tìm sản phẩm dễ dàng
-4. **Modal sản phẩm** - Xem chi tiết sản phẩm
-5. **Form liên hệ** - Liên hệ với cửa hàng
-6. **Thanh toán** - Mua hàng
-7. **Animation** - Hiệu ứng mượt mà
+Cách đơn giản nhất:
 
----
+1. Mở thư mục dự án trong VS Code.
+2. Cài extension Live Server (nếu chưa có).
+3. Mở file `index.html` rồi bấm Go Live.
 
-## 🔌 Cách kết nối các tính năng
+Trang chi tiết sản phẩm dùng tham số `productId`:
 
-### Bước 1: Thêm CSS
-Đảm bảo file `features.css` được import trong `<head>` của HTML:
+- `product-detail.html?productId=1`
+
+## 2) Cấu trúc chính của dự án
+
+- `index.html`: Trang chính.
+- `product-detail.html`: Trang chi tiết sản phẩm.
+- `asset/css/main.css`: CSS nền của giao diện cũ.
+- `asset/css/features.css`: CSS cho các tính năng mới (modal, cart, filter, checkout...).
+- `asset/css/product.css`: CSS riêng cho trang chi tiết.
+- `asset/js/products.js`: Dữ liệu sản phẩm + hàm tiện ích.
+- `asset/js/filter.js`: Render danh sách sản phẩm, tìm kiếm, lọc, sắp xếp.
+- `asset/js/cart.js`: Logic giỏ hàng.
+- `asset/js/wishlist.js`: Logic yêu thích.
+- `asset/js/modal.js`: Modal xem nhanh sản phẩm.
+- `asset/js/checkout.js`: Luồng thanh toán.
+- `asset/js/ui.js`: Gắn sự kiện UI tổng.
+- `asset/js/product-detail.js`: Logic trang chi tiết.
+
+## 3) Thứ tự script cần giữ
+
+Trong `index.html`, script nên được load theo thứ tự này để tránh lỗi phụ thuộc:
+
 ```html
-<link rel="stylesheet" href="asset/css/features.css">
+<script src="asset/js/slider.js"></script>
+<script src="asset/js/products.js"></script>
+<script src="asset/js/cart.js"></script>
+<script src="asset/js/wishlist.js"></script>
+<script src="asset/js/modal.js"></script>
+<script src="asset/js/filter.js"></script>
+<script src="asset/js/contact.js"></script>
+<script src="asset/js/checkout.js"></script>
+<script src="asset/js/animations.js"></script>
+<script src="asset/js/ui.js"></script>
 ```
 
-### Bước 2: Thêm Scripts theo thứ tự
-```html
-<!-- Dữ liệu sản phẩm (phải đầu tiên) -->
-<script src="js/products.js"></script>
+Nếu bạn đổi thứ tự, dễ gặp lỗi kiểu “hàm chưa được định nghĩa”.
 
-<!-- Giỏ hàng & Yêu thích -->
-<script src="js/cart.js"></script>
-<script src="js/wishlist.js"></script>
+## 4) Các tính năng hiện có
 
-<!-- Modal & Filter -->
-<script src="js/modal.js"></script>
-<script src="js/filter.js"></script>
+- Tìm kiếm sản phẩm.
+- Lọc theo loại giá và sắp xếp.
+- Xem nhanh sản phẩm bằng modal.
+- Thêm vào giỏ hàng, chỉnh số lượng, xóa sản phẩm.
+- Danh sách yêu thích.
+- Thanh toán cơ bản bằng form.
+- Form liên hệ.
+- Trang chi tiết theo `productId`.
 
-<!-- Form & Checkout -->
-<script src="js/contact.js"></script>
-<script src="js/checkout.js"></script>
+## 5) Dữ liệu được lưu ở đâu?
 
-<!-- Animation & UI (phải cuối cùng) -->
-<script src="js/animations.js"></script>
-<script src="js/ui.js"></script>
+Dự án đang dùng Local Storage của trình duyệt:
 
-<!-- Script slider có sẵn -->
-<script src="index.js"></script>
-```
+- `cart`: Giỏ hàng.
+- `wishlist`: Danh sách yêu thích.
+- `orders`: Đơn hàng.
 
-### Bước 3: Thêm HTML Elements
+Muốn reset dữ liệu test nhanh, mở DevTools Console và chạy:
 
-#### Trong Header - Thêm badge cho Cart
-```html
-<a href="#" class="cart-link" title="Giỏ hàng">
-    <i class="fa-solid fa-cart-shopping"></i>
-    <span class="cart-badge">0</span>
-</a>
-```
-
-#### Trong Header - Thêm badge cho Wishlist
-```html
-<a href="#" class="wishlist-link" title="Yêu thích">
-    <i class="fa-regular fa-heart"></i>
-    <span class="wishlist-badge">0</span>
-</a>
-```
-
-#### Trong Header - Thêm Search Box
-```html
-<div class="search-box">
-    <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm...">
-    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
-</div>
-```
-
-#### Thêm Filters trước danh sách sản phẩm
-```html
-<div class="filters-section">
-    <div class="filter-group">
-        <label for="categoryFilter">Loại sản phẩm:</label>
-        <select id="categoryFilter" class="filter-select">
-            <option value="all">Tất cả</option>
-            <option value="basic">Cơ bản</option>
-            <option value="standard">Tiêu chuẩn</option>
-            <option value="premium">Premium</option>
-            <option value="ultra-premium">Ultra Premium</option>
-        </select>
-    </div>
-</div>
-```
-
----
-
-## 💻 Ví dụ sử dụng trong code
-
-### 1. Lấy thông tin sản phẩm
 ```javascript
-// Lấy sản phẩm theo ID
-const product = getProductById(1);
-console.log(product.title);  // "Tròng kính phân cực Chemi PolarCoat"
-
-// Lấy tất cả sản phẩm
-console.log(products);  // Array của 12 sản phẩm
-
-// Format giá
-console.log(formatPrice(6930000));  // "6,930,000₫"
+localStorage.clear();
 ```
 
-### 2. Quản lý Giỏ hàng
-```javascript
-// Thêm vào giỏ
-const product = getProductById(1);
-cart.addItem(product, 2);  // Thêm 2 cái sản phẩm 1
+## 6) Chỉnh nội dung sản phẩm
 
-// Lấy số lượng
-console.log(cart.getItemCount());  // 2
+Sửa trong file `asset/js/products.js`.
 
-// Lấy tổng tiền
-console.log(cart.getTotal());  // 13860000
+Mỗi sản phẩm gồm các trường cơ bản:
 
-// Xóa khỏi giỏ
-cart.removeItem(1);
+- `id`
+- `title`
+- `price`
+- `image`
+- `category`
+- `description`
+- `rating`
+- `reviews`
 
-// Xóa tất cả
-cart.clear();
+Lưu ý:
 
-// Lắng nghe thay đổi
-cart.subscribe((items) => {
-    console.log('Giỏ thay đổi:', items);
-});
-```
+- `id` không được trùng.
+- `image` nên dùng đúng đường dẫn trong thư mục `asset/img`.
 
-### 3. Quản lý Yêu thích
-```javascript
-// Thêm yêu thích
-const product = getProductById(1);
-wishlist.addItem(product);
+## 7) Những lỗi hay gặp
 
-// Kiểm tra có trong yêu thích không
-if (wishlist.isInWishlist(1)) {
-    console.log('Sản phẩm 1 đã được yêu thích');
-}
+### Không hiện sản phẩm
 
-// Xóa khỏi yêu thích
-wishlist.removeItem(1);
+- Kiểm tra `asset/js/products.js` có load không.
+- Kiểm tra console có báo lỗi JS không.
 
-// Lấy tất cả
-console.log(wishlist.getAll());
+### Nút giỏ hàng / yêu thích bấm không chạy
 
-// Đếm số lượng
-console.log(wishlist.getCount());
-```
+- Thường do load sai thứ tự script.
+- Kiểm tra lại danh sách script ở mục 3.
 
-### 4. Tìm kiếm & Lọc
-```javascript
-// Tìm kiếm
-productFilter.search('phi cầu');
+### Mở trang chi tiết nhưng không thấy dữ liệu
 
-// Lọc theo danh mục
-productFilter.filterByCategory('premium');
+- URL phải có `productId`, ví dụ: `product-detail.html?productId=2`.
+- Kiểm tra `id` đó có tồn tại trong `products.js` không.
 
-// Lọc theo giá (từ 1 đến 5 triệu)
-productFilter.filterByPrice(1000000, 5000000);
+## 8) Gợi ý khi deploy Vercel
 
-// Sắp xếp
-productFilter.sortBy('price-low');      // Giá tăng dần
-productFilter.sortBy('price-high');     // Giá giảm dần
-productFilter.sortBy('rating');         // Đánh giá cao
-productFilter.sortBy('new');            // Mới nhất
+Với dự án tĩnh HTML/CSS/JS, bạn không cần cấu hình phức tạp:
 
-// Lấy kết quả
-const filtered = productFilter.getFiltered();
+- Chỉ cần push lên nhánh đã kết nối với Vercel.
+- Vercel sẽ tự build/deploy.
+- Nếu cập nhật không thấy ngay, thử hard refresh (`Ctrl + F5`).
 
-// Reset
-productFilter.resetFilters();
+## 9) Ghi chú ngắn
 
-// Lắng nghe sự kiện lọc
-window.addEventListener('productsFiltered', (e) => {
-    console.log('Sản phẩm đã lọc:', e.detail.products);
-});
-```
-
-### 5. Mở Modal sản phẩm
-```javascript
-// productModal được tạo tự động
-// Mở modal sản phẩm
-productModal.open(1);  // Mở sản phẩm có ID 1
-
-// Đóng modal
-productModal.close();
-```
-
-### 6. Thanh toán
-```javascript
-// Tạo đơn hàng
-const customerInfo = {
-    fullName: 'Nguyễn Văn A',
-    email: 'email@example.com',
-    phone: '0123456789',
-    address: '123 Đường ABC',
-    note: 'Giao hàng buổi sáng',
-    paymentMethod: 'cod'
-};
-
-const order = checkout.createOrder(customerInfo);
-console.log(order.id);  // "ORD-1234567890"
-
-// Lấy tất cả đơn hàng
-const orders = checkout.getOrders();
-
-// Lấy đơn hàng theo ID
-const order = checkout.getOrderById('ORD-1234567890');
-```
-
-### 7. Hiệu ứng
-```javascript
-// Pulse cart badge
-pulseCartBadge();
-
-// Thông báo
-showQuickNotification('Thêm thành công!');
-```
-
----
-
-## 🎯 Workflow Típico
-
-### Một khách hàng mua hàng:
-
-1. **Trang chủ tải**
-   - Sản phẩm được render từ `products.js`
-   - Modal được tạo
-   - Event listeners được attach
-
-2. **Khách tìm kiếm**
-   - Nhập từ khóa vào search box
-   - `filter.js` xử lý tìm kiếm
-   - Sản phẩm render lại
-
-3. **Khách click "Xem chi tiết"**
-   - `modal.js` mở modal
-   - Hiển thị thông tin sản phẩm
-
-4. **Khách "Thêm vào giỏ"**
-   - `cart.js` thêm sản phẩm
-   - Badge cart cập nhật
-   - Thông báo hiển thị
-
-5. **Khách click icon Giỏ**
-   - `ui.js` mở CartUI
-   - Hiển thị danh sách sản phẩm trong giỏ
-
-6. **Khách "Thanh toán"**
-   - `ui.js` mở CheckoutUI
-   - Khách nhập thông tin
-   - `checkout.js` tạo đơn hàng
-
-7. **Đơn hàng được tạo thành công**
-   - Thông báo "Đặt hàng thành công"
-   - Dữ liệu lưu vào localStorage
-
----
-
-## 🔄 Luồng Dữ liệu
-
-```
-products.js (Dữ liệu)
-    ↓
-filter.js (Lọc dữ liệu)
-    ↓
-render products (HTML)
-    ↓
-modal.js (Modal chi tiết)
-    ↓
-cart.js (Thêm vào giỏ)
-    ↓
-checkout.js (Thanh toán)
-    ↓
-localStorage (Lưu lại)
-```
-
----
-
-## 🎨 Tùy chỉnh Giao diện
-
-### Thay đổi màu chủ đề
-
-Tìm và thay đổi trong `features.css`:
-
-```css
-/* Màu chính */
-.btn-primary {
-    background-color: #333;  /* Thay đổi */
-}
-
-/* Màu delete/danger */
-.btn-danger {
-    background-color: #d32f2f;  /* Thay đổi */
-}
-
-/* Màu giá */
-.product-price h3,
-.cart-item-total {
-    color: #d32f2f;  /* Thay đổi */
-}
-```
-
-### Thêm ảnh mới cho sản phẩm
-
-1. Thêm ảnh vào `asset/img/`
-2. Cập nhật `js/products.js`:
-```javascript
-{
-    id: 13,
-    image: './asset/img/your-new-image.jpg'  // Đường dẫn ảnh
-}
-```
-
----
-
-## ⚠️ Lưu ý Quan trọng
-
-1. **Thứ tự Script**: Phải load `products.js` trước các file khác
-2. **localStorage**: Dữ liệu được lưu, nhưng xóa nó sẽ xóa cả giỏ, yêu thích và đơn hàng
-3. **CORS**: Nếu chạy qua `file://`, một số tính năng có thể bị hạn chế
-4. **Browser Support**: Tất cả tính năng hoạt động trên các trình duyệt hiện đại
-
----
-
-## 🐛 Khắc phục Sự cố
-
-### Sản phẩm không hiển thị
-- Kiểm tra xem `products.js` có được load không
-- Mở DevTools và kiểm tra `console` có lỗi không
-
-### Giỏ hàng không lưu
-- Kiểm tra localStorage: Mở DevTools → Application → LocalStorage
-- Xóa cache trình duyệt
-
-### Modal không mở
-- Kiểm tra xem `modal.js` có được load không
-- Kiểm tra CSS `features.css` có được load không
-
-### Animation không hoạt động
-- Kiểm tra xem `animations.js` có được load không
-
----
-
-## 📞 Support
-
-Nếu gặp vấn đề, kiểm tra:
-1. Bảng điều khiển trình duyệt (Console)
-2. Tất cả các file JS đã được load
-3. CSS file được link đúng
-4. Không có xung đột CSS/JS
-
----
-
-**Happy Coding! 🚀**
+- Tài liệu này ưu tiên dễ hiểu cho người mới.
+- Nếu bạn muốn, có thể tách thêm một bản “Checklist vận hành” chỉ 1 trang để team dùng hằng ngày.
