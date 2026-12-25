@@ -55,12 +55,19 @@
 
     <main>
         <section class="hero">
-            <img src="asset/img/banner.jpg" alt="Bộ sưu tập Sea in Your Eyes SS'24" width="2444" height="930" fetchpriority="high">
+            <!-- Đoạn phim dựng từ ảnh: CSS lo máy quay và chuyển cảnh, xem .hero__shot trong main.css -->
+            <div class="hero__film" aria-hidden="true">
+                <img class="hero__shot" src="asset/img/hero-1.webp" alt="" width="2200" height="3300" fetchpriority="high">
+                <img class="hero__shot" src="asset/img/hero-2.webp" alt="" width="2200" height="2750" fetchpriority="low">
+                <img class="hero__shot" src="asset/img/hero-3.webp" alt="" width="2200" height="1467" fetchpriority="low">
+                <img class="hero__shot" src="asset/img/hero-4.webp" alt="" width="2200" height="2933" fetchpriority="low">
+            </div>
             <div class="container hero__content">
                 <h1>Kính mắt chính hãng tại Đà Nẵng và Quảng Trị</h1>
                 <div class="action-row">
                     <a class="btn btn-primary" href="#products">Xem sản phẩm</a>
-                    <a class="btn btn-secondary" href="#stores">Tìm cửa hàng</a>
+                    <a class="btn btn-light" href="#stores">Tìm cửa hàng</a>
+                    <button type="button" class="hero__pause" aria-label="Tạm dừng chuyển động" aria-pressed="false"><i class="fa-solid fa-pause"></i></button>
                 </div>
             </div>
         </section>

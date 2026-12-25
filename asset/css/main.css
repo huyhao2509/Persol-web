@@ -338,51 +338,135 @@ h2 {
 /* ========== HERO ========== */
 .hero {
     position: relative;
-    overflow: hidden;
-    background: #c9edff;
-}
-
-/* Mở trang như vừa đeo kính: ảnh từ mờ sang nét */
-@keyframes focus-in {
-    from { filter: blur(22px); transform: scale(1.06); }
-}
-
-.hero img {
-    width: 100%;
+    display: grid;
+    height: calc(100svh - var(--header-height));
     min-height: 480px;
-    max-height: 820px;
-    object-fit: cover;
-    animation: focus-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    object-position: 50% 30%;
+    max-height: 940px;
+    overflow: hidden;
+    background: var(--ink);
 }
 
-/* Nửa trái của banner là bầu trời trống, tiêu đề nằm dưới dòng chữ có sẵn trong ảnh */
-.hero__content {
+.hero__film {
     position: absolute;
     inset: 0;
+}
+
+/* Lớp tối bên dưới và bên trái để chữ trắng luôn đọc được trên mọi cảnh */
+.hero__film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgb(10 28 64 / 0.85), transparent 60%),
+        linear-gradient(to right, rgb(10 28 64 / 0.75), transparent 65%);
+}
+
+/* Mỗi cảnh chạy 5 giây trong vòng lặp 20 giây. --from và --to là vị trí máy quay đầu và cuối cảnh. */
+.hero__shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation:
+        shot-cut 20s linear infinite,
+        shot-camera 20s linear infinite;
+    animation-delay: var(--start);
+}
+
+.hero__shot:nth-child(1) {
+    --start: -1s;
+    --from: scale(1.02);
+    --to: scale(1.14);
+    object-position: 60% 38%;
+    transform-origin: 62% 35%;
+    opacity: 1;
+}
+
+.hero__shot:nth-child(2) {
+    --start: 4s;
+    --from: scale(1.14) translate(-4%, 2%);
+    --to: scale(1.14) translate(4%, -2%);
+    object-position: 80% 42%;
+}
+
+.hero__shot:nth-child(3) {
+    --start: 9s;
+    --from: scale(1.3);
+    --to: scale(1.12);
+    object-position: 58% 50%;
+    transform-origin: 10% 85%;
+}
+
+.hero__shot:nth-child(4) {
+    --start: 14s;
+    --from: scale(1.12) translateY(4%);
+    --to: scale(1.12) translateY(-4%);
+    object-position: 60% 34%;
+}
+
+@keyframes shot-cut {
+    0% { opacity: 0; filter: blur(16px); }
+    5% { opacity: 1; filter: blur(0); }
+    25% { opacity: 1; filter: blur(0); }
+    30%, 100% { opacity: 0; filter: blur(16px); }
+}
+
+@keyframes shot-camera {
+    0% { transform: var(--from); }
+    30%, 100% { transform: var(--to); }
+}
+
+.hero.is-paused .hero__shot {
+    animation-play-state: paused;
+}
+
+.hero__content {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    gap: 24px;
-    padding-bottom: clamp(32px, 5vw, 80px);
+    gap: 28px;
+    padding-bottom: clamp(32px, 6vw, 88px);
 }
 
 .hero h1 {
-    max-width: 13em;
-    font-size: clamp(1.8rem, 2.9vw, 3.4rem);
+    max-width: 11em;
+    font-size: clamp(2.1rem, 3.9vw, 4.4rem);
     font-weight: 700;
+    line-height: 1.12;
     letter-spacing: -0.035em;
+    color: #fff;
 }
 
-@media (max-width: 900px) {
-    .hero img {
-        min-height: 0;
+.hero__pause {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+    color: #fff;
+}
+
+.hero__pause:hover {
+    background: rgb(255 255 255 / 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__shot:nth-child(1) {
+        transform: var(--from);
     }
 
-    .hero__content {
-        position: static;
-        padding-block: 28px 36px;
+    .hero__pause {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        height: 82svh;
+        max-height: 720px;
     }
 }
 

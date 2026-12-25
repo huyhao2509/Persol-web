@@ -47,3 +47,10 @@ function initSlider(sliderElement) {
 document.querySelectorAll('.wrapper-slide').forEach((sliderElement) => {
     initSlider(sliderElement);
 });
+
+document.querySelector('.hero__pause').addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    const isPaused = document.querySelector('.hero').classList.toggle('is-paused');
+    button.setAttribute('aria-pressed', String(isPaused));
+    button.innerHTML = `<i class="fa-solid ${isPaused ? 'fa-play' : 'fa-pause'}"></i>`;
+});

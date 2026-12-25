@@ -60,3 +60,4 @@ node --test
 - Toàn bộ script đặt trong `asset/js`.
 - CSS chính nằm ở `asset/css`.
 - Hướng dẫn chi tiết xem thêm tại `docs/SETUP_GUIDE.md`.
+- Ảnh banner `asset/img/hero-1..4.webp` lấy từ Pexels (ảnh số 8453027, 13729108, 10837794, 11531409), theo [giấy phép Pexels](https://www.pexels.com/license/).
