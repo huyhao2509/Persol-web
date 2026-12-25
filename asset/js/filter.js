@@ -2,111 +2,47 @@ function renderProducts(productList = products) {
     const container = document.querySelector('.section-list-product');
     if (!container) return;
 
-    if (!productList.length) {
-        container.innerHTML = '<p class="no-results">Khong tim thay san pham phu hop</p>';
-        return;
-    }
-
-    container.innerHTML = productList.map(buildProductCardHtml).join('');
-    bindProductEvents();
+    container.innerHTML = productList.length
+        ? productList.map(buildProductCardHtml).join('')
+        : '<p class="empty-state">Không tìm thấy sản phẩm phù hợp. Thử đổi từ khóa hoặc xóa bộ lọc.</p>';
     updateWishlistButtons();
 }
 
 function buildProductCardHtml(product) {
+    const detailUrl = `product-detail.html?productId=${product.id}`;
+
     return `
-    <div class="product" data-product-id="${product.id}">
-        <div class="product-image-wrapper">
-            <a href="product-detail.html?productId=${product.id}" class="product-detail-link">
-                <img src="${product.image}" alt="${product.title}">
+    <article class="product">
+        <div class="product-media">
+            <a href="${detailUrl}" tabindex="-1" aria-hidden="true">
+                <img src="${product.image}" alt="" width="900" height="900" loading="lazy">
             </a>
-            <div class="product-overlay">
-                <button class="btn btn-primary btn-view-detail" data-product-id="${product.id}">
-                    <i class="fa-solid fa-eye"></i> Xem chi tiet
+            <button type="button" class="btn-wishlist" data-product-id="${product.id}" aria-label="Yêu thích ${product.title}"></button>
+            <button type="button" class="btn-quick-view" data-product-id="${product.id}" aria-label="Xem nhanh ${product.title}">Xem nhanh</button>
+        </div>
+        <div class="product-body">
+            <p class="product-category">${getCategoryLabel(product.category)}</p>
+            <h3 class="product-title"><a href="${detailUrl}">${product.title}</a></h3>
+            <p class="product-rating">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                ${product.rating.toLocaleString('vi-VN', { minimumFractionDigits: 1 })}
+                <span>(${product.reviews} đánh giá)</span>
+            </p>
+            <div class="product-buy">
+                <p class="product-price">${formatPrice(product.price)}</p>
+                <button type="button" class="btn-icon btn-add-to-cart" data-product-id="${product.id}" aria-label="Thêm ${product.title} vào giỏ">
+                    <i class="fa-solid fa-cart-plus"></i>
                 </button>
             </div>
         </div>
-        <div class="product-info">
-            <p class="product-type-badge">${getCategoryLabel(product.category)}</p>
-            <h3 class="product-title">
-                <a href="product-detail.html?productId=${product.id}" class="product-detail-link">${product.title}</a>
-            </h3>
-            <div class="product-rating-small">
-                <i class="fa-solid fa-star"></i>
-                <span>${product.rating}</span>
-                <span class="review-count">(${product.reviews})</span>
-            </div>
-            <p class="product-price">${formatPrice(product.price)}</p>
-            <div class="product-actions-small">
-                <button class="btn btn-small btn-wishlist" data-product-id="${product.id}">
-                    <i class="fa-regular fa-heart"></i>
-                </button>
-                <button class="btn btn-small btn-add-to-cart-quick" data-product-id="${product.id}">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </button>
-            </div>
-        </div>
-    </div>`;
-}
-
-function bindProductEvents() {
-    bindViewDetailButtons();
-    bindQuickAddCartButtons();
-    bindWishlistButtons();
-}
-
-function bindViewDetailButtons() {
-    document.querySelectorAll('.btn-view-detail').forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            const productId = button.dataset.productId;
-            if (productModal) {
-                productModal.open(productId);
-            }
-        });
-    });
-}
-
-function bindQuickAddCartButtons() {
-    document.querySelectorAll('.btn-add-to-cart-quick').forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-
-            const productId = button.dataset.productId;
-            const product = getProductById(productId);
-            if (product) {
-                cart.addItem(product, 1);
-            }
-        });
-    });
-}
-
-function bindWishlistButtons() {
-    document.querySelectorAll('.btn-wishlist').forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-
-            const productId = button.dataset.productId;
-            const product = getProductById(productId);
-            if (!product) return;
-
-            if (wishlist.isInWishlist(productId)) {
-                wishlist.removeItem(productId);
-            } else {
-                wishlist.addItem(product);
-            }
-
-            updateWishlistButtons();
-        });
-    });
+    </article>`;
 }
 
 function getFilterState() {
     const category = document.getElementById('categoryFilter')?.value || 'all';
     const priceRange = document.getElementById('priceFilter')?.value || 'all';
     const sortBy = document.getElementById('sortFilter')?.value || 'default';
-    const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    const query = document.getElementById('searchInput')?.value || '';
 
     return { category, priceRange, sortBy, query };
 }
@@ -121,6 +57,10 @@ function applyFilters() {
     filteredProducts = sortProducts(filteredProducts, state.sortBy);
 
     renderProducts(filteredProducts);
+
+    document.querySelectorAll('.product-tab').forEach((tab) => {
+        tab.setAttribute('aria-pressed', String(tab.dataset.sort === state.sortBy));
+    });
 }
 
 function filterByCategory(productList, category) {
@@ -132,18 +72,28 @@ function filterByPrice(productList, priceRange) {
     if (priceRange === 'all') return productList;
 
     const [minRaw, maxRaw] = priceRange.split('-');
-    const min = Number(minRaw || 0);
-    const max = Number(maxRaw || Number.MAX_SAFE_INTEGER);
+    const min = Number(minRaw);
+    const max = Number(maxRaw || Infinity);
 
-    return productList.filter((product) => product.price >= min && product.price <= max);
+    return productList.filter((product) => product.price >= min && product.price < max);
+}
+
+// Bỏ dấu để gõ "trong kinh" vẫn tìm ra "Tròng kính".
+function normalizeText(text) {
+    return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
 }
 
 function filterBySearch(productList, query) {
-    if (!query) return productList;
+    const normalizedQuery = normalizeText(query);
+    if (!normalizedQuery) return productList;
 
     return productList.filter((product) => (
-        product.title.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query)
+        normalizeText(`${product.title} ${product.description}`).includes(normalizedQuery)
     ));
 }
 
@@ -154,10 +104,44 @@ function sortProducts(productList, sortBy) {
     if (sortBy === 'price-high') cloned.sort((a, b) => b.price - a.price);
     if (sortBy === 'rating') cloned.sort((a, b) => b.rating - a.rating);
     if (sortBy === 'new') cloned.sort((a, b) => b.id - a.id);
+    if (sortBy === 'best-seller') cloned.sort((a, b) => b.reviews - a.reviews);
 
     return cloned;
 }
 
+function setupFilterControls() {
+    const searchInput = document.getElementById('searchInput');
+    const filters = document.getElementById('productFilters');
+    const sortFilter = document.getElementById('sortFilter');
+
+    // Trang chi tiết gửi từ khóa sang đây qua ?q=
+    searchInput.value = new URLSearchParams(window.location.search).get('q') || '';
+
+    searchInput.form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        applyFilters();
+        document.getElementById('products').scrollIntoView();
+    });
+
+    filters.addEventListener('change', applyFilters);
+    filters.addEventListener('reset', () => {
+        searchInput.value = '';
+        // Sự kiện reset chạy trước khi các ô về mặc định.
+        setTimeout(applyFilters);
+    });
+
+    document.querySelectorAll('.product-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+            sortFilter.value = tab.dataset.sort;
+            applyFilters();
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    renderProducts(products);
+    // Trang chi tiết chỉ dùng lại thẻ sản phẩm, không có bộ lọc.
+    if (!document.getElementById('productFilters')) return;
+
+    setupFilterControls();
+    applyFilters();
 });

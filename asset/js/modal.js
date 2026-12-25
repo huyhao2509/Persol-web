@@ -1,110 +1,79 @@
+// Dùng <dialog> để trình duyệt tự lo phím Escape, giữ focus và lớp phủ.
+function createDialog(id, label, bodyHtml) {
+    const dialog = document.createElement('dialog');
+    dialog.id = id;
+    dialog.className = 'modal';
+    dialog.setAttribute('aria-label', label);
+    dialog.innerHTML = `
+        <button type="button" class="modal-close" data-close aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-body">${bodyHtml}</div>`;
+
+    dialog.addEventListener('click', (event) => {
+        if (event.target.closest('[data-close]')) dialog.close();
+    });
+    // pointerdown thay vì click: kéo chọn chữ rồi thả chuột ra ngoài sẽ không đóng hộp thoại.
+    dialog.addEventListener('pointerdown', (event) => {
+        if (event.target === dialog) dialog.close();
+    });
+
+    document.body.append(dialog);
+    return dialog;
+}
+
+let toastTimer;
+
+function showToast(message) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        toast.setAttribute('role', 'status');
+        toast.popover = 'manual';
+        document.body.append(toast);
+    }
+
+    // Mở lại popover để thông báo luôn nằm trên <dialog> đang mở.
+    toast.hidePopover();
+    toast.showPopover();
+    toast.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.hidePopover(), 2000);
+}
+
 class ProductModal {
     constructor() {
-        this.build();
-        this.bind();
-    }
-
-    get modal() {
-        return document.getElementById('productModal');
-    }
-
-    build() {
-        const html = `
-        <div id="productModal" class="modal" style="display:none;">
-            <div class="modal-content modal-lg">
-                <button class="modal-close" id="productModalClose">&times;</button>
-                <div class="modal-body">
-                    <div class="product-modal-container">
-                        <div class="product-modal-image"><img id="modalProductImage" src="" alt=""></div>
-                        <div class="product-modal-info">
-                            <h2 id="modalProductTitle"></h2>
-                            <p class="product-type-badge" id="modalProductCategory"></p>
-                            <div class="product-price"><h3 id="modalProductPrice"></h3></div>
-                            <p id="modalProductDescription"></p>
-                            <div class="product-actions">
-                                <button class="btn btn-primary" id="modalAddToCart">Them vao gio</button>
-                                <button class="btn btn-secondary" id="modalAddWishlist">Yeu thich</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>`;
-        document.body.insertAdjacentHTML('beforeend', html);
-    }
-
-    bind() {
-        const closeButton = document.getElementById('productModalClose');
-        const addToCartButton = document.getElementById('modalAddToCart');
-        const addWishlistButton = document.getElementById('modalAddWishlist');
-
-        closeButton.addEventListener('click', () => this.close());
-        this.modal.addEventListener('click', (event) => {
-            if (event.target === this.modal) {
-                this.close();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && this.modal.style.display === 'flex') {
-                this.close();
-            }
-        });
-
-        addToCartButton.addEventListener('click', () => {
-            const productId = addToCartButton.dataset.productId;
-            const product = getProductById(productId);
-            if (product) {
-                cart.addItem(product, 1);
-            }
-            this.toast('Da them vao gio hang');
-        });
-
-        addWishlistButton.addEventListener('click', () => {
-            const productId = addWishlistButton.dataset.productId;
-            const product = getProductById(productId);
-            if (!product) return;
-
-            if (wishlist.isInWishlist(productId)) {
-                wishlist.removeItem(productId);
-            } else {
-                wishlist.addItem(product);
-            }
-
-            updateWishlistButtons();
-            this.toast('Da cap nhat yeu thich');
-        });
+        this.dialog = createDialog('productModal', 'Xem nhanh sản phẩm', '');
     }
 
     open(productId) {
         const product = getProductById(productId);
         if (!product) return;
 
-        document.getElementById('modalProductImage').src = product.image;
-        document.getElementById('modalProductTitle').textContent = product.title;
-        document.getElementById('modalProductCategory').textContent = getCategoryLabel(product.category);
-        document.getElementById('modalProductPrice').textContent = formatPrice(product.price);
-        document.getElementById('modalProductDescription').textContent = product.description;
-        document.getElementById('modalAddToCart').dataset.productId = String(product.id);
-        document.getElementById('modalAddWishlist').dataset.productId = String(product.id);
-
-        this.modal.style.display = 'flex';
-        document.body.classList.add('modal-open');
-    }
-
-    close() {
-        this.modal.style.display = 'none';
-        document.body.classList.remove('modal-open');
-    }
-
-    toast(message) {
-        const n = document.createElement('div');
-        n.className = 'notification notification-success show';
-        n.textContent = message;
-        document.body.appendChild(n);
-        setTimeout(() => { n.classList.remove('show'); setTimeout(() => n.remove(), 250); }, 1200);
+        this.dialog.querySelector('.modal-body').innerHTML = `
+            <div class="product-modal">
+                <img src="${product.image}" alt="${product.title}">
+                <div>
+                    <p class="product-category">${getCategoryLabel(product.category)}</p>
+                    <h2>${product.title}</h2>
+                    <p class="product-price">${formatPrice(product.price)}</p>
+                    <p>${product.description}</p>
+                    <div class="action-row">
+                        <button type="button" class="btn btn-primary btn-add-to-cart" data-product-id="${product.id}">Thêm vào giỏ</button>
+                        <button type="button" class="btn-wishlist" data-product-id="${product.id}" aria-label="Yêu thích"></button>
+                    </div>
+                    <a class="text-link" href="product-detail.html?productId=${product.id}">Xem trang chi tiết</a>
+                </div>
+            </div>`;
+        updateWishlistButtons();
+        this.dialog.showModal();
     }
 }
 
 let productModal;
 document.addEventListener('DOMContentLoaded', () => { productModal = new ProductModal(); });
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('.btn-quick-view');
+    if (button) productModal.open(button.dataset.productId);
+});

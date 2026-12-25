@@ -1,0 +1,109 @@
+/* CSS riêng cho trang chi tiết sản phẩm */
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding-block: clamp(28px, 5vw, 64px);
+}
+
+.zoom {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    container-type: inline-size;
+}
+
+.zoom img {
+    width: 100%;
+}
+
+/* Kính lúp: ảnh nền phóng 2.4 lần, dịch theo con trỏ */
+.zoom__lens {
+    --size: 220px;
+    position: absolute;
+    left: calc(var(--x) - var(--size) / 2);
+    top: calc(var(--y) - var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    border: 5px solid var(--ink);
+    border-radius: 50%;
+    background-image: var(--zoom-image);
+    background-size: 240cqw;
+    background-position:
+        calc(var(--size) / 2 - 5px - var(--x) * 2.4)
+        calc(var(--size) / 2 - 5px - var(--y) * 2.4);
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .zoom {
+        cursor: none;
+    }
+
+    .zoom.is-tracking .zoom__lens {
+        opacity: 1;
+    }
+}
+
+.related {
+    margin-top: 40px;
+}
+
+.detail h1 {
+    margin-block: 8px 12px;
+    font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem);
+    letter-spacing: -0.02em;
+}
+
+.detail .product-price {
+    margin-block: 20px 12px;
+    font-size: 1.7rem;
+}
+
+.detail .action-row {
+    margin-top: 28px;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+}
+
+.specs dl {
+    margin-top: 24px;
+}
+
+.specs dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.specs dd {
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+}
+
+/* Nền trắng của sơ đồ hòa vào nền khối */
+.specs img {
+    justify-self: center;
+    width: min(440px, 100%);
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 760px) {
+    .detail,
+    .specs {
+        grid-template-columns: 1fr;
+    }
+}

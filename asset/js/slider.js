@@ -29,7 +29,19 @@ function initSlider(sliderElement) {
 
     leftButton.addEventListener('click', goPrevious);
     rightButton.addEventListener('click', goNext);
-    setInterval(goNext, 5000);
+    indexItems.forEach((item, itemIndex) => {
+        item.addEventListener('click', () => {
+            currentIndex = itemIndex;
+            renderCurrentIndex(currentIndex);
+        });
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Dừng tự chạy khi khách đang rê chuột hoặc dùng bàn phím trong slider.
+    setInterval(() => {
+        if (!sliderElement.matches(':hover, :focus-within')) goNext();
+    }, 5000);
 }
 
 document.querySelectorAll('.wrapper-slide').forEach((sliderElement) => {

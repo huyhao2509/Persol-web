@@ -1,150 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chi tiết</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <title>Chi tiết sản phẩm - Your Eyes</title>
+    <meta name="description" content="Your Eyes - chuỗi cửa hàng kính mắt tại Đà Nẵng và Quảng Trị: tròng kính, gọng kính chính hãng, đo mắt và cắt kính.">
+    <link rel="icon" href="asset/img/logo_your_eyes-2.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="asset/css/main.css">
+    <link rel="stylesheet" href="asset/css/features.css">
     <link rel="stylesheet" href="asset/css/product.css">
     <script src="https://kit.fontawesome.com/c9191b8c8a.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
     <header class="header">
-        <div class="header__logo">
-            <img src="./asset/img/logo_your_eyes-2.png" alt="">
-        </div>
+        <div class="container header__inner">
+            <a class="header__logo" href="index.html">
+                <img src="asset/img/logo_your_eyes-2.png" alt="Your Eyes - Trang chủ" width="400" height="269">
+            </a>
 
-        <nav class="header__navbar">
-            <ul class="header__navbar-list">
-                <li><a href="index.html">TRANG CHỦ</a></li>
-                <li><a href="index.html">GIỚI THIỆU</a></li>
-                <li><a href="index.html">KÍNH MÁT</a></li>
-                <li><a href="index.html">
-                        GỌNG KÍNH
-                        <i class="fa-solid fa-angle-down"></i>
-                    </a>
-                    <ul class="subnav">
-                        <li><a href="">THƯƠNG HIỆU</a></li>
-                        <li><a href="">CHẤT LIỆU</a></li>
-                        <li><a href="">KHÁC</a></li>
-                    </ul>
-                </li>
-                <li><a href="index.html">THÔNG TIN</a></li>
-                <li><a href="index.html">CỬA HÀNG</a></li>
-                <li><a href="index.html#contactSection">LIÊN HỆ</a></li>
-            </ul>
-        </nav>
+            <nav class="header__nav" id="mainNav" aria-label="Menu chính">
+                <a href="index.html">Trang chủ</a>
+                <a href="index.html#about">Giới thiệu</a>
+                <a href="index.html#collections">Bộ sưu tập</a>
+                <a href="index.html#products">Sản phẩm</a>
+                <a href="index.html#partners">Thương hiệu</a>
+                <a href="index.html#stores">Cửa hàng</a>
+                <a href="index.html#contactSection">Liên hệ</a>
+            </nav>
 
-        <div class="header__navbar-links">
-            <ul class="list__unstyled">
-                <li><a href="">
-                        <i class="fa-solid fa-magnifying-glass"></i></a>
-                </li>
-                <li><a href="">
-                        <i class="fa-regular fa-heart"></i></a>
-                </li>
-                <li><a href="">
-                        <i class="fa-solid fa-cart-shopping"></i></a>
-                </li>
-                <li><a href="">
-                        <i class="fa-regular fa-user"></i></a>
-                </li>
-            </ul>
+            <form class="search-box" action="index.html#products" role="search">
+                <input type="search" id="searchInput" name="q" placeholder="Tìm kiếm" aria-label="Tìm sản phẩm">
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="header__actions">
+                <button type="button" class="wishlist-link" aria-label="Danh sách yêu thích">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge wishlist-badge" hidden>0</span>
+                </button>
+                <button type="button" class="cart-link" aria-label="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge cart-badge" hidden>0</span>
+                </button>
+                <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="product-info">
-        <div class="product-images">
-            <img src="./asset/img/C1-4 Product.jpg" alt="Ten san pham" class="main-image" id="detailMainImage">
-            <div class="thumbnail-images">
-                <img src="./asset/img/003-1.jpg" alt="" class="thumbnail">
-                <img src="./asset/img/C2-1.jpg" alt="" class="thumbnail">
-                <img src="./asset/img/C1-2.jpg" alt="" class="thumbnail">
+    <main>
+        <section class="container detail">
+            <div class="zoom" id="detailZoom" data-track-pointer>
+                <img id="detailMainImage" src="" alt="" width="900" height="900">
+                <div class="zoom__lens" aria-hidden="true"></div>
             </div>
-        </div>
-
-        <div class="product-details">
-            <p class="product-type-badge" id="detailProductCategory">Tieu chuan</p>
-            <h1 class="product-title" id="detailProductTitle">Gong Kinh Can Nam Cao Cap REEMAN RM6322</h1>
-            <p class="product-price" id="detailProductPrice">1,600.000₫</p>
-            <p class="product-description-title" id="detailProductDescription">Gong Nhua Cao Cap Reeman 63220.
-                Mẫu gọng kính cận thời trang thiết kế từ vật liệu nhựa cao cấp mang lại độ nhẹ và độ bền cao cho người
-                sử dụng
-            </p>
-
-            <div class="button-group">
-                <button class="btn-add-to-cart" id="detailAddToCart">Them vao gio hang</button>
-                <button class="btn-buy-now" id="detailBuyNow">Mua ngay</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="section__list-title">
-        <h3 class="highlighted-product">MÔ TẢ</h3>
-        <h3 class="new-product">THÔNG TIN BỔ SUNG</h3>
-        <h3 class="best-seller">ĐÁNH GIÁ</h3>
-    </div>
-    
-    <div class="product-description">
-        <h1 class="product-details-title">CHI TIẾT SẢN PHẨM</h1>
-        <p>
-             Thiết kế tại USA.
-            <br>• Chất liệu: Nhựa Acetate + Titanium
-            <br>Kích cỡ: 56 □ 17 – 145
-            <br>Chiều ngang tròng (A): 52mm
-            <br>Cầu mũi (C): 18mm
-            <br>Chiều dài càng kính: 142mm
-        </p>
-        <div class="product-img">
-            <img src="asset/img/dsc1.png" alt="">        
-            <img src="asset/img/C1-3.jpg" alt="">
-            <img src="asset/img/C1-3.jpg" alt="">
-        </div>
-    </div>
-
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__section">
-                <h4>Về chúng tôi</h4>
-                <p>Công ty của bạn cung cấp các giải pháp tốt nhất cho khách hàng với nhiều năm kinh nghiệm và sự tận tâm.</p>
-                <img src="./asset/img/footer.jpg" alt="Footer Image" class="footer__image">
-            </div>
-            <div class="footer__section">
-                <h4>Liên kết nhanh</h4>
-                <ul>
-                    <li><a href="#">Doanh nghiệp: Kính Mắt Your Eyes - Chuỗi Mắt Kính Hàng Đầu Đà Nẵng</a></li>
-                    <li><a href="#">Địa chỉ: 116 Nguyễn Công Trứ, An Hải, Sơn Trà, Đà Nẵng 55000</a></li>
-                    <li><a href="#">SĐT: 1900 9112</a></li>
-                    <li><a href="#">Mạng xã hội Your Eyes: 
-                        <span>Facebook: <strong>youreyesstore</strong></span><br>
-                        <span>Tiktok: <strong>@anhbankinh</strong></span><br>
-                        <span>Instagram: <strong>kinhmat.youreyes</strong></span>
-                    </a></li>
-                </ul>
-            </div>
-            <div class="footer__section">
-                <h4>Kết nối với chúng tôi</h4>
-                <div class="footer__social">
-                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <div>
+                <p class="product-category" id="detailProductCategory"></p>
+                <h1 id="detailProductTitle"></h1>
+                <p class="product-rating">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <span id="detailProductRating"></span>
+                </p>
+                <p class="product-price" id="detailProductPrice"></p>
+                <p id="detailProductDescription"></p>
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="detailBuyNow">Mua ngay</button>
+                    <button type="button" class="btn btn-secondary btn-add-to-cart" id="detailAddToCart">Thêm vào giỏ hàng</button>
+                    <button type="button" class="btn-wishlist" id="detailWishlist" aria-label="Yêu thích"></button>
                 </div>
             </div>
-        </div>
-        <div class="footer__bottom">
-            <p>&copy; 2024 Công ty của bạn. Tất cả các quyền được bảo lưu.</p>
-        </div>
+        </section>
 
+        <section class="section section--soft">
+            <div class="container specs">
+                <div>
+                    <h2>Chi tiết sản phẩm</h2>
+                    <dl>
+                        <div><dt>Thiết kế</dt><dd>USA</dd></div>
+                        <div><dt>Chất liệu</dt><dd>Nhựa Acetate + Titanium</dd></div>
+                        <div><dt>Chiều ngang tròng (A)</dt><dd>52 mm</dd></div>
+                        <div><dt>Cầu mũi (C)</dt><dd>18 mm</dd></div>
+                        <div><dt>Chiều dài càng kính</dt><dd>142 mm</dd></div>
+                    </dl>
+                </div>
+                <img src="asset/img/dsc1.png" alt="Sơ đồ cách đo kích thước gọng kính" width="600" height="600" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Sản phẩm cùng loại</h2>
+                <div class="section-list-product related"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div>
+                <p class="footer__brand">Your Eyes</p>
+                <p>Chuỗi cửa hàng kính mắt tại Đà Nẵng và Quảng Trị, phục vụ từ năm 2019.</p>
+            </div>
+            <div>
+                <h2>Liên hệ</h2>
+                <ul>
+                    <li><a href="tel:19009112">1900 9112</a></li>
+                    <li><a href="mailto:contact@youreyes.com">contact@youreyes.com</a></li>
+                    <li>116 Nguyễn Công Trứ, An Hải, Sơn Trà, Đà Nẵng</li>
+                </ul>
+            </div>
+            <div>
+                <h2>Kết nối với chúng tôi</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/youreyesstore" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> youreyesstore</a></li>
+                    <li><a href="https://www.tiktok.com/@anhbankinh" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @anhbankinh</a></li>
+                    <li><a href="https://www.instagram.com/kinhmat.youreyes" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> kinhmat.youreyes</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="container footer__bottom">&copy; 2024 Kính Mắt Your Eyes. Tất cả các quyền được bảo lưu.</p>
     </footer>
 
-    <script src="asset/js/cart.js"></script>
     <script src="asset/js/products.js"></script>
+    <script src="asset/js/cart.js"></script>
+    <script src="asset/js/wishlist.js"></script>
+    <script src="asset/js/modal.js"></script>
+    <script src="asset/js/filter.js"></script>
+    <script src="asset/js/checkout.js"></script>
+    <script src="asset/js/animations.js"></script>
+    <script src="asset/js/ui.js"></script>
     <script src="asset/js/product-detail.js"></script>
-
-
 </body>
 
 </html>

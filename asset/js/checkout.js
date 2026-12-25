@@ -1,6 +1,7 @@
+// shortcut: đơn hàng chỉ lưu trên trình duyệt của khách, chuyển sang gọi API khi có backend.
 class Checkout {
     constructor() {
-        this.orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        this.orders = readStoredList('orders');
     }
 
     save() {
@@ -13,7 +14,8 @@ class Checkout {
             date: new Date().toISOString(),
             customer,
             items: [...cart.items],
-            total: cart.getTotal(),
+            shipping: SHIPPING_FEE,
+            total: cart.getTotal() + SHIPPING_FEE,
             status: 'pending'
         };
 
@@ -25,129 +27,97 @@ class Checkout {
 
 const checkout = new Checkout();
 
+// Khách nhập toàn khoảng trắng vẫn qua được "required", nên cắt rồi kiểm tra lại.
+function validateTrimmed(form) {
+    form.querySelectorAll('input, textarea').forEach((field) => {
+        field.value = field.value.trim();
+    });
+    return form.reportValidity();
+}
+
+function buildTotalsHtml() {
+    const subtotal = cart.getTotal();
+    return `
+        <dl class="totals">
+            <div><dt>Tạm tính</dt><dd>${formatPrice(subtotal)}</dd></div>
+            <div><dt>Phí vận chuyển</dt><dd>${formatPrice(SHIPPING_FEE)}</dd></div>
+            <div class="totals-final"><dt>Tổng cộng</dt><dd>${formatPrice(subtotal + SHIPPING_FEE)}</dd></div>
+        </dl>`;
+}
+
 class CheckoutUI {
     constructor() {
         this.build();
-        this.bind();
-    }
-
-    get modal() {
-        return document.getElementById('checkoutModal');
+        this.form = document.getElementById('checkoutForm');
+        this.formView = document.getElementById('checkoutFormView');
+        this.successView = document.getElementById('checkoutSuccess');
+        this.form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            this.submit();
+        });
     }
 
     build() {
-        const html = `
-        <div id="checkoutModal" class="modal" style="display:none;">
-            <div class="modal-content modal-lg">
-                <button class="modal-close" id="checkoutClose">&times;</button>
-                <div class="modal-body">
-                    <h2>Thanh toan</h2>
-                    <div class="checkout-container">
-                        <div class="checkout-section">
-                            <form id="checkoutForm">
-                                <div class="form-row">
-                                    <div class="form-group"><label>Ho ten *</label><input name="fullName" required></div>
-                                    <div class="form-group"><label>Email *</label><input name="email" type="email" required></div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group"><label>Dien thoai *</label><input name="phone" required></div>
-                                    <div class="form-group"><label>Thanh pho *</label><input name="city" required></div>
-                                </div>
-                                <div class="form-group"><label>Dia chi *</label><input name="address" required></div>
-                                <div class="form-group"><label>Ghi chu</label><textarea name="note" rows="3"></textarea></div>
-                            </form>
-                        </div>
-                        <div class="checkout-summary">
-                            <h3>Don hang cua ban</h3>
-                            <div id="checkoutItems" class="checkout-items"></div>
-                            <div class="checkout-totals">
-                                <div class="total-row"><span>Tam tinh:</span><span id="checkoutSubtotal"></span></div>
-                                <div class="total-row"><span>Phi van chuyen:</span><span>30,000₫</span></div>
-                                <div class="total-row total"><span>Tong cong:</span><span id="checkoutTotal"></span></div>
-                            </div>
-                            <button class="btn btn-primary btn-place-order" id="placeOrderBtn">Dat hang</button>
-                        </div>
+        this.dialog = createDialog('checkoutModal', 'Thanh toán', `
+            <div id="checkoutFormView">
+                <h2>Thanh toán</h2>
+                <div class="checkout-layout">
+                    <form id="checkoutForm" class="form-grid">
+                        <label>Họ tên *<input name="fullName" autocomplete="name" required></label>
+                        <label>Email *<input name="email" type="email" autocomplete="email" required></label>
+                        <label>Điện thoại *<input name="phone" type="tel" autocomplete="tel" required
+                            pattern="(0|\\+84)[0-9]{9}" title="Số điện thoại gồm 10 chữ số, ví dụ 0912345678"></label>
+                        <label>Thành phố *<input name="city" autocomplete="address-level1" required></label>
+                        <label class="form-wide">Địa chỉ *<input name="address" autocomplete="street-address" required></label>
+                        <label class="form-wide">Ghi chú<textarea name="note" rows="3"></textarea></label>
+                    </form>
+                    <div class="checkout-summary">
+                        <h3>Đơn hàng của bạn</h3>
+                        <div id="checkoutItems"></div>
+                        <button type="submit" form="checkoutForm" class="btn btn-primary btn-block">Đặt hàng</button>
                     </div>
                 </div>
             </div>
-        </div>`;
-        document.body.insertAdjacentHTML('beforeend', html);
-    }
-
-    bind() {
-        document.getElementById('checkoutClose').addEventListener('click', () => this.close());
-        this.modal.addEventListener('click', (event) => {
-            if (event.target === this.modal) {
-                this.close();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && this.modal.style.display === 'flex') {
-                this.close();
-            }
-        });
-
-        document.getElementById('placeOrderBtn').addEventListener('click', () => this.submit());
+            <div id="checkoutSuccess" class="checkout-success" hidden></div>`);
     }
 
     open() {
         if (!cart.items.length) {
-            alert('Gio hang dang trong');
+            showToast('Giỏ hàng đang trống');
             return;
         }
-        if (typeof closeCartModal === 'function') closeCartModal();
-        this.renderSummary();
-        this.modal.style.display = 'flex';
-        document.body.classList.add('modal-open');
-    }
 
-    close() {
-        this.modal.style.display = 'none';
-        document.body.classList.remove('modal-open');
+        this.renderSummary();
+        this.formView.hidden = false;
+        this.successView.hidden = true;
+        this.dialog.showModal();
     }
 
     renderSummary() {
-        const items = document.getElementById('checkoutItems');
         const itemsHtml = cart.items.map((item) => `
-            <div class="checkout-item">
-                <div class="item-info">
-                    <p>${item.title}</p>
-                    <span class="item-qty">x${item.quantity}</span>
-                </div>
-                <div class="item-price">${formatPrice(item.price * item.quantity)}</div>
-            </div>
+            <li><span>${item.title} × ${item.quantity}</span><span>${formatPrice(item.price * item.quantity)}</span></li>
         `).join('');
 
-        items.innerHTML = itemsHtml;
-
-        const subtotal = cart.getTotal();
-        document.getElementById('checkoutSubtotal').textContent = formatPrice(subtotal);
-        document.getElementById('checkoutTotal').textContent = formatPrice(subtotal + 30000);
+        document.getElementById('checkoutItems').innerHTML =
+            `<ul class="checkout-items">${itemsHtml}</ul>${buildTotalsHtml()}`;
     }
 
     submit() {
-        const form = document.getElementById('checkoutForm');
-        if (!form.reportValidity()) return;
+        if (!cart.items.length || !validateTrimmed(this.form)) return;
 
-        const data = Object.fromEntries(new FormData(form));
-        const order = checkout.createOrder(data);
+        const order = checkout.createOrder(Object.fromEntries(new FormData(this.form)));
         cart.clear();
+        this.form.reset();
 
-        const body = document.querySelector('#checkoutModal .modal-body');
-        body.innerHTML = `
-            <div class="success-message">
-                <div class="success-icon"><i class="fa-solid fa-check-circle"></i></div>
-                <h2>Dat hang thanh cong</h2>
-                <div class="order-details">
-                    <p><strong>Ma don:</strong> ${order.id}</p>
-                    <p><strong>Tong tien:</strong> ${formatPrice(order.total + 30000)}</p>
-                </div>
-                <button class="btn btn-primary" id="checkoutDoneBtn">Dong</button>
-            </div>
-        `;
-
-        document.getElementById('checkoutDoneBtn').addEventListener('click', () => this.close());
+        this.successView.innerHTML = `
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <h2>Đặt hàng thành công</h2>
+            <p>Mã đơn: <strong>${order.id}</strong></p>
+            <p>Tổng tiền: <strong>${formatPrice(order.total)}</strong></p>
+            <button type="button" class="btn btn-primary" data-close>Đóng</button>`;
+        this.formView.hidden = true;
+        this.successView.hidden = false;
+        this.successView.querySelector('button').focus();
     }
 }
 
@@ -155,5 +125,5 @@ let checkoutUI;
 document.addEventListener('DOMContentLoaded', () => { checkoutUI = new CheckoutUI(); });
 
 function openCheckout() {
-    if (checkoutUI) checkoutUI.open();
+    checkoutUI.open();
 }

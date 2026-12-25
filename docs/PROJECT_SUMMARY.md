@@ -47,16 +47,16 @@ localStorage.clear();
 
 - `index.html`: Trang chính.
 - `product-detail.html`: Trang chi tiết.
-- `asset/css/main.css`: CSS nền giao diện cũ.
-- `asset/css/features.css`: CSS cho các tính năng mới.
+- `asset/css/main.css`: CSS nền dùng chung cho mọi trang.
+- `asset/css/features.css`: CSS cho sản phẩm, bộ lọc, biểu mẫu, hộp thoại.
 - `asset/css/product.css`: CSS riêng trang chi tiết.
 - `asset/js/products.js`: Dữ liệu sản phẩm.
 - `asset/js/filter.js`: Render + tìm kiếm/lọc/sắp xếp.
 - `asset/js/cart.js`: Giỏ hàng.
 - `asset/js/wishlist.js`: Yêu thích.
-- `asset/js/modal.js`: Modal xem nhanh.
+- `asset/js/modal.js`: Hộp thoại dùng chung, thông báo, xem nhanh.
 - `asset/js/checkout.js`: Luồng thanh toán.
-- `asset/js/ui.js`: Bắt sự kiện UI tổng.
+- `asset/js/ui.js`: Giao diện giỏ hàng, yêu thích, menu di động.
 - `asset/js/product-detail.js`: Logic trang chi tiết.
 
 ## Lưu ý để tránh lỗi

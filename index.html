@@ -1,284 +1,315 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Eyes - Kính Mắt Chính Hãng</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <meta name="description" content="Your Eyes - chuỗi cửa hàng kính mắt tại Đà Nẵng và Quảng Trị: tròng kính, gọng kính chính hãng, đo mắt và cắt kính.">
+    <link rel="icon" href="asset/img/logo_your_eyes-2.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="asset/css/main.css">
     <link rel="stylesheet" href="asset/css/features.css">
     <script src="https://kit.fontawesome.com/c9191b8c8a.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <!-- Block Element Modifier -->
-    <div class="app">
-        <header class="header">
-            <div class="header__logo">
-                <img src="./asset/img/logo_your_eyes-2.png" alt="">
-            </div>
+    <header class="header">
+        <div class="container header__inner">
+            <a class="header__logo" href="index.html">
+                <img src="asset/img/logo_your_eyes-2.png" alt="Your Eyes - Trang chủ" width="400" height="269">
+            </a>
 
-            <nav class="header__navbar">
-                <ul class="header__navbar-list">
-                    <li><a href="index.html">TRANG CHỦ</a></li>
-                    <li><a href="index.html">GIỚI THIỆU</a></li>
-                    <li><a href="index.html">KÍNH MÁT</a></li>
-                    <li><a href="index.html">
-                            GỌNG KÍNH
-                            <i class="fa-solid fa-angle-down"></i>
-                        </a>
-                        <ul class="subnav">
-                            <li><a href="">THƯƠNG HIỆU</a></li>
-                            <li><a href="">CHẤT LIỆU</a></li>
-                            <li><a href="">KHÁC</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="index.html">THÔNG TIN</a></li>
-                    <li><a href="index.html">CỬA HÀNG</a></li>
-                    <li><a href="#contactSection">LIÊN HỆ</a></li>
-                </ul>
+            <nav class="header__nav" id="mainNav" aria-label="Menu chính">
+                <a href="index.html">Trang chủ</a>
+                <a href="index.html#about">Giới thiệu</a>
+                <a href="index.html#collections">Bộ sưu tập</a>
+                <a href="index.html#products">Sản phẩm</a>
+                <a href="index.html#partners">Thương hiệu</a>
+                <a href="index.html#stores">Cửa hàng</a>
+                <a href="index.html#contactSection">Liên hệ</a>
             </nav>
 
-            <div class="header__navbar-links">
-                <ul class="list__unstyled">
-                    <li>
-                        <div class="search-box">
-                            <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm...">
-                            <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </div>
-                    </li>
-                    <li>
-                        <a href="#" class="wishlist-link" title="Yêu thích">
-                            <i class="fa-regular fa-heart"></i>
-                            <span class="wishlist-badge">0</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="cart-link" title="Giỏ hàng">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            <span class="cart-badge">0</span>
-                        </a>
-                    </li>
-                    <li><a href="#" title="Tài khoản">
-                            <i class="fa-regular fa-user"></i></a>
-                    </li>
-                </ul>
+            <form class="search-box" action="index.html#products" role="search">
+                <input type="search" id="searchInput" name="q" placeholder="Tìm kiếm" aria-label="Tìm sản phẩm">
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="header__actions">
+                <button type="button" class="wishlist-link" aria-label="Danh sách yêu thích">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge wishlist-badge" hidden>0</span>
+                </button>
+                <button type="button" class="cart-link" aria-label="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge cart-badge" hidden>0</span>
+                </button>
+                <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
+        </div>
+    </header>
 
-        </header>
-        <div class="slider"></div>
-
-        <div class="container">
-            <div class="content__section">
-                <div class="content__section">
-                    <div class="text-content">
-                        <h2 class="section__heading">KÍNH MẮT YOUR EYES – CHUỔI CỬA HÀNG KÍNH MẮT HÀNG ĐẦU ĐÀ NẴNG, MIỀN
-                            TRUNG</h2>
-                        <h2 class="section__sub-heading">YOUR EYES - YOUR CHOICE</h2>
-                        <p class="section__about-text">
-                            <span class="text-underline">Kính Mắt Your Eyes</span>
-                            được thành lập từ năm 2019. Sau hơn nhiều năm hoạt động và phát triển, Your Eyes đã
-                            khẳng định là thương hiệu mắt kính Đà Nẵng uy tín và chất lượng hàng đầu. Tại Your Eyes,
-                            chúng tôi tự hào
-                            sở hữu đội ngũ kỹ thuật viên giàu kinh nghiệm cùng hệ thống thiết bị đo – khám – cắt kính
-                            tiên tiến nhất
-                            ngành nhãn khoa. Cam kết đảm bảo mọi cấp độ dịch vụ cho khách hàng. Chúng tôi không chỉ chú
-                            trọng đến
-                            thiết kế tinh tế và tròng kính chức năng phù hợp, mà còn đảm bảo rằng từng chiếc kính đều
-                            mang lại sự
-                            thoải mái cho đôi mắt – đáp ứng mọi yêu cầu về chất lượng.
-                        </p>
-                    </div>
-                    <img src="./asset/img/kinh-mat-your-eyes-7.jpg" alt="">
+    <main>
+        <section class="hero">
+            <img src="asset/img/banner.jpg" alt="Bộ sưu tập Sea in Your Eyes SS'24" width="2444" height="930" fetchpriority="high">
+            <div class="container hero__content">
+                <h1>Kính mắt chính hãng tại Đà Nẵng và Quảng Trị</h1>
+                <div class="action-row">
+                    <a class="btn btn-primary" href="#products">Xem sản phẩm</a>
+                    <a class="btn btn-secondary" href="#stores">Tìm cửa hàng</a>
                 </div>
             </div>
+        </section>
 
-            <div class="wrapper-container">
-                <div class="wrapper-slide">
-                    <div class="slide-show">
-                        <h1 class="heading-slide">
-                            Collection nam
-                        </h1>
+        <section class="section" id="about">
+            <div class="container about reveal-on-scroll">
+                <!-- Bảng đo thị lực ghép từ "Your Eyes Your Choice": lớp dưới mờ, lớp trên chỉ hiện trong tròng kính -->
+                <div class="eye-chart" data-track-pointer aria-hidden="true">
+                    <div class="eye-chart__stage">
+                        <div class="eye-chart__rows eye-chart__rows--blur">
+                            <span>Y</span>
+                            <span>OU</span>
+                            <span>REY</span>
+                            <span>ESYOU</span>
+                            <span>RCHOICE</span>
+                        </div>
+                        <div class="eye-chart__rows eye-chart__rows--sharp">
+                            <span>Y</span>
+                            <span>OU</span>
+                            <span>REY</span>
+                            <span>ESYOU</span>
+                            <span>RCHOICE</span>
+                        </div>
+                        <svg class="eye-chart__glasses" viewBox="0 0 780 360" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round">
+                            <circle cx="190" cy="180" r="170" />
+                            <circle cx="590" cy="180" r="170" />
+                            <path d="M357 150q33-34 66 0M20 160 6 140M760 160l14-20" />
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h2>Your Eyes<br>Your Choice</h2>
+                    <p>
+                        <strong>Kính Mắt Your Eyes</strong> được thành lập từ năm 2019. Sau nhiều năm hoạt động và phát
+                        triển, Your Eyes đã khẳng định là thương hiệu mắt kính Đà Nẵng uy tín và chất lượng hàng đầu.
+                    </p>
+                    <p>
+                        Chúng tôi tự hào sở hữu đội ngũ kỹ thuật viên giàu kinh nghiệm cùng hệ thống thiết bị
+                        đo – khám – cắt kính tiên tiến nhất ngành nhãn khoa.
+                    </p>
+                    <p>
+                        Chúng tôi không chỉ chú trọng đến thiết kế tinh tế và tròng kính chức năng phù hợp, mà còn đảm bảo
+                        rằng từng chiếc kính đều mang lại sự thoải mái cho đôi mắt.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--soft" id="collections">
+            <div class="container">
+                <h2>Bộ sưu tập</h2>
+                <div class="collections reveal-on-scroll">
+                    <div class="wrapper-slide">
                         <div class="list-image">
-                            <img class="list-image-item" src="./asset/img/slide1.jpg" alt="" width="100%">
-                            <img class="list-image-item" src="./asset/img/slide2.jpg" alt="" width="100%">
-                            <img class="list-image-item" src="./asset/img/slide3.jpg" alt="" width="100%">
+                            <img class="list-image-item" src="asset/img/slide1.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nam, ảnh 1" width="1600" height="2000" loading="lazy">
+                            <img class="list-image-item" src="asset/img/slide2.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nam, ảnh 2" width="1600" height="2000" loading="lazy">
+                            <img class="list-image-item" src="asset/img/slide3.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nam, ảnh 3" width="1600" height="2000" loading="lazy">
+                        </div>
+                        <div class="slide-bar">
+                            <h3>Bộ sưu tập nam</h3>
+                            <div class="index-images">
+                                <button type="button" class="index-item active" aria-label="Ảnh 1"></button>
+                                <button type="button" class="index-item" aria-label="Ảnh 2"></button>
+                                <button type="button" class="index-item" aria-label="Ảnh 3"></button>
+                            </div>
+                            <button type="button" class="slide-arrow btn-left" aria-label="Ảnh trước"><i class="fa-solid fa-angle-left"></i></button>
+                            <button type="button" class="slide-arrow btn-right" aria-label="Ảnh sau"><i class="fa-solid fa-angle-right"></i></button>
                         </div>
                     </div>
-                    <div class="btns">
-                        <div class="btn-left btn">
-                            <i class="fa-solid fa-angle-left"></i>
-                        </div>
-                        <div class="btn-right btn">
-                            <i class="fa-solid fa-angle-right"></i>
-                        </div>
-                        <div class="index-images">
-                            <div class="index-item active"></div>
-                            <div class="index-item"></div>
-                            <div class="index-item"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="wrapper-slide">
-                    <div class="slide-show">
-                        <h1 class="heading-slide">
-                            Collection nữ
-                        </h1>
+                    <div class="wrapper-slide">
                         <div class="list-image">
-                            <img class="list-image-item" src="./asset/img/slide4.jpg" alt="" width="100%">
-                            <img class="list-image-item" src="./asset/img/slider5.jpg" alt="" width="100%">
-                            <img class="list-image-item" src="./asset/img/slider6.jpg" alt="" width="100%">
+                            <img class="list-image-item" src="asset/img/slide4.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nữ, ảnh 1" width="819" height="1024" loading="lazy">
+                            <img class="list-image-item" src="asset/img/slider5.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nữ, ảnh 2" width="819" height="1024" loading="lazy">
+                            <img class="list-image-item" src="asset/img/slider6.jpg" alt="Người mẫu đeo kính trong bộ sưu tập nữ, ảnh 3" width="819" height="1024" loading="lazy">
                         </div>
-                    </div>
-                    <div class="btns">
-                        <div class="btn-left btn">
-                            <i class="fa-solid fa-angle-left"></i>
-                        </div>
-                        <div class="btn-right btn">
-                            <i class="fa-solid fa-angle-right"></i>
-                        </div>
-                        <div class="index-images">
-                            <div class="index-item active"></div>
-                            <div class="index-item"></div>
-                            <div class="index-item"></div>
+                        <div class="slide-bar">
+                            <h3>Bộ sưu tập nữ</h3>
+                            <div class="index-images">
+                                <button type="button" class="index-item active" aria-label="Ảnh 1"></button>
+                                <button type="button" class="index-item" aria-label="Ảnh 2"></button>
+                                <button type="button" class="index-item" aria-label="Ảnh 3"></button>
+                            </div>
+                            <button type="button" class="slide-arrow btn-left" aria-label="Ảnh trước"><i class="fa-solid fa-angle-left"></i></button>
+                            <button type="button" class="slide-arrow btn-right" aria-label="Ảnh sau"><i class="fa-solid fa-angle-right"></i></button>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="section__desgin">
-                <div class="section__desgin-heading">
-                    <h1>Thiết kế kính tùy chỉnh dành cho bạn</h1>
-                    <h4>TÍCH HỢP THÊM CHỨC NĂNG – TĂNG CƯỜNG TRÒNG KÍNH – BẢO VỆ MẮT TỐI ƯU</h4>
+        <section class="section" id="products">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Sản phẩm</h2>
+                    <div class="product-tabs">
+                        <button type="button" class="product-tab" data-sort="default" aria-pressed="true">Nổi bật</button>
+                        <button type="button" class="product-tab" data-sort="new" aria-pressed="false">Mới</button>
+                        <button type="button" class="product-tab" data-sort="best-seller" aria-pressed="false">Bán chạy</button>
+                    </div>
                 </div>
-                <div class="container__design">
-                    <img src="./asset/img/design.jpg" alt="Thiết kế kính mẫu" class="section__design-img">
-                    <button class="btn__design" aria-label="Thiết kế tròng kính dành cho bạn">
-                        <i class="fa-solid fa-arrow-right arrow-ds"></i>
-                        Thiết kế tròng kính dành cho bạn
-                    </button>
-                </div>
-            </div>
 
-            <div class="section__partner">
-                <div class="section__partner-heading">
-                    <h1>ĐỐI TÁC HÀNG ĐẦU</h1>
-                    <span class="line__partner"></span>
-                </div>
-                <div class="section__partner-img">
-                    <img src="asset/img/ptn1.jpg" alt="">
-                    <img src="asset/img/ptn2.jpg" alt="">
-                    <img src="asset/img/ptn3.jpg" alt="">
-                    <img src="asset/img/ptn4.jpg" alt="">
-                    <img src="asset/img/ptn5.jpg" alt="">
-                    <img src="asset/img/ptn6.jpg" alt="">
-                    <img src="asset/img/ptn7.jpg" alt="">
-                    <img src="asset/img/ptn8.jpg" alt="">
-                    <img src="asset/img/ptn9.jpg" alt="">
-                </div>
-            </div>
-
-            <div class="section__list">
-                <span class="line-list"></span>
-                <div class="section__list-title">
-                    <h3 class="highlighted-product">SẢN PHẨM NỔI BẬT</h3>
-                    <h3 class="new-product">SẢN PHẨM MỚI</h3>
-                    <h3 class="best-seller">BÁN CHẠY</h3>
-                </div>
-                
-                <!-- Filters Section -->
-                <div class="filters-section">
-                    <div class="filter-group">
-                        <label for="categoryFilter">Loại sản phẩm:</label>
-                        <select id="categoryFilter" class="filter-select">
+                <form id="productFilters" class="filters">
+                    <label>Loại sản phẩm
+                        <select id="categoryFilter">
                             <option value="all">Tất cả</option>
                             <option value="basic">Cơ bản</option>
                             <option value="standard">Tiêu chuẩn</option>
                             <option value="premium">Premium</option>
                             <option value="ultra-premium">Ultra Premium</option>
                         </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="priceFilter">Giá:</label>
-                        <select id="priceFilter" class="filter-select">
+                    </label>
+                    <label>Giá
+                        <select id="priceFilter">
                             <option value="all">Tất cả giá</option>
                             <option value="0-1000000">Dưới 1 triệu</option>
-                            <option value="1000000-5000000">1-5 triệu</option>
-                            <option value="5000000-10000000">5-10 triệu</option>
-                            <option value="10000000-100000000">Trên 10 triệu</option>
+                            <option value="1000000-5000000">1 đến dưới 5 triệu</option>
+                            <option value="5000000-10000000">5 đến dưới 10 triệu</option>
+                            <option value="10000000-">Từ 10 triệu</option>
                         </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label for="sortFilter">Sắp xếp:</label>
-                        <select id="sortFilter" class="filter-select">
-                            <option value="default">Mặc định</option>
+                    </label>
+                    <label>Sắp xếp
+                        <select id="sortFilter">
+                            <option value="default">Nổi bật</option>
+                            <option value="new">Mới nhất</option>
+                            <option value="best-seller">Bán chạy</option>
                             <option value="price-low">Giá tăng dần</option>
                             <option value="price-high">Giá giảm dần</option>
                             <option value="rating">Đánh giá cao nhất</option>
-                            <option value="new">Mới nhất</option>
                         </select>
+                    </label>
+                    <button type="reset" class="btn btn-secondary">Xóa bộ lọc</button>
+                </form>
+
+                <div class="section-list-product"></div>
+            </div>
+        </section>
+
+        <section class="section section--dark">
+            <div class="container design reveal-on-scroll">
+                <div class="design__text">
+                    <h2>Thiết kế kính tùy chỉnh dành cho bạn</h2>
+                    <p>Tích hợp thêm chức năng, tăng cường tròng kính, bảo vệ mắt tối ưu.</p>
+                    <a class="btn btn-light" href="#contactSection">Thiết kế tròng kính của bạn</a>
+                </div>
+                <img src="asset/img/design.jpg" alt="Ba lớp tròng kính: điều chỉnh thị lực, tích hợp chức năng thông minh, lớp phủ tăng cường" width="2040" height="920" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section" id="partners">
+            <div class="container">
+                <h2>Đối tác hàng đầu</h2>
+                <div class="partners reveal-on-scroll">
+                    <img src="asset/img/ptn1.jpg" alt="Essilor" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn2.jpg" alt="Zeiss" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn3.jpg" alt="Chemi" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn4.jpg" alt="Kodak" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn5.jpg" alt="Elements" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn6.jpg" alt="Ray-Ban" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn7.jpg" alt="Molsion" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn8.jpg" alt="Bolon" width="300" height="200" loading="lazy">
+                    <img src="asset/img/ptn9.jpg" alt="Calvin Klein" width="300" height="200" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--soft" id="certificates">
+            <div class="container">
+                <h2>Các chứng nhận của Your Eyes</h2>
+                <div class="certificates reveal-on-scroll">
+                    <img src="asset/img/ctf1.jpg" alt="Chứng nhận từ Essilor" width="2048" height="1366" loading="lazy">
+                    <img src="asset/img/ctf2.jpg" alt="Chứng nhận từ Chemi" width="2048" height="1366" loading="lazy">
+                    <img src="asset/img/ctf3.jpg" alt="Chứng nhận từ Kodak" width="2048" height="1366" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="stores">
+            <div class="container">
+                <div class="stores-layout">
+                    <img class="reveal-on-scroll" src="asset/img/store-portrait.jpg" alt="Khách đeo gọng kính kim loại của Your Eyes" width="729" height="1094" loading="lazy">
+                    <div>
+                <h2>Hệ thống cửa hàng</h2>
+                <div class="stores">
+                    <div>
+                        <h3>Đà Nẵng</h3>
+                        <ul>
+                            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=116+Nguyễn+Công+Trứ,+Sơn+Trà,+Đà+Nẵng" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 116 Nguyễn Công Trứ, Sơn Trà</a></li>
+                            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=99+Phan+Thanh,+Thanh+Khê,+Đà+Nẵng" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 99 Phan Thanh, Thanh Khê</a></li>
+                            <li>Chi nhánh 3: sắp khai trương</li>
+                        </ul>
                     </div>
-                    
-                    <button id="resetFiltersBtn" class="btn btn-secondary">Xóa bộ lọc</button>
+                    <div>
+                        <h3>Quảng Trị</h3>
+                        <ul>
+                            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=16+Hùng+Vương,+Đông+Hà,+Quảng+Trị" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 16 Hùng Vương, Đông Hà</a></li>
+                        </ul>
+                    </div>
                 </div>
-                
-                <div class="section-list-product">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="section__ctf">
-                <h1>CÁC CHỨNG NHẬN CỦA YOUR EYES</h1>
-                <span class="line__p"></span>
+        <section class="section section--soft" id="contactSection">
+            <div class="container contact">
+                <div>
+                    <h2>Liên hệ với chúng tôi</h2>
+                    <p>Hãy để lại thông tin, chúng tôi sẽ liên hệ sớm nhất.</p>
+                    <ul class="contact__info">
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:19009112">1900 9112</a></li>
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:contact@youreyes.com">contact@youreyes.com</a></li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 116 Nguyễn Công Trứ, Đà Nẵng</li>
+                    </ul>
+                </div>
+                <form id="contactForm" class="form-grid contact__form">
+                    <label>Họ tên *<input name="name" autocomplete="name" required></label>
+                    <label>Email *<input type="email" name="email" autocomplete="email" required></label>
+                    <label class="form-wide">Nội dung *<textarea name="message" rows="5" required></textarea></label>
+                    <button class="btn btn-primary form-wide" type="submit">Gửi tin nhắn</button>
+                </form>
             </div>
-            <div class="section__ctf-img">
-                <img src="asset/img/ctf1.jpg" alt="">
-                <img src="asset/img/ctf2.jpg" alt="">
-                <img src="asset/img/ctf3.jpg" alt="">
-            </div>
-        </div>
-
-    </div>
+        </section>
+    </main>
 
     <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__section">
-                <h4>Về chúng tôi</h4>
-                <p>Công ty của bạn cung cấp các giải pháp tốt nhất cho khách hàng với nhiều năm kinh nghiệm và sự tận tâm.</p>
-                <img src="./asset/img/footer.jpg" alt="Footer Image" class="footer__image">
+        <div class="container footer__grid">
+            <div>
+                <p class="footer__brand">Your Eyes</p>
+                <p>Chuỗi cửa hàng kính mắt tại Đà Nẵng và Quảng Trị, phục vụ từ năm 2019.</p>
             </div>
-            <div class="footer__section">
-                <h4>Liên kết nhanh</h4>
+            <div>
+                <h2>Liên hệ</h2>
                 <ul>
-                    <li><a href="#">Doanh nghiệp: Kính Mắt Your Eyes - Chuỗi Mắt Kính Hàng Đầu Đà Nẵng</a></li>
-                    <li><a href="#">Địa chỉ: 116 Nguyễn Công Trứ, An Hải, Sơn Trà, Đà Nẵng 55000</a></li>
-                    <li><a href="#">SĐT: 1900 9112</a></li>
-                    <li><a href="#">Mạng xã hội Your Eyes: 
-                        <span>Facebook: <strong>youreyesstore</strong></span><br>
-                        <span>Tiktok: <strong>@anhbankinh</strong></span><br>
-                        <span>Instagram: <strong>kinhmat.youreyes</strong></span>
-                    </a></li>
+                    <li><a href="tel:19009112">1900 9112</a></li>
+                    <li><a href="mailto:contact@youreyes.com">contact@youreyes.com</a></li>
+                    <li>116 Nguyễn Công Trứ, An Hải, Sơn Trà, Đà Nẵng</li>
                 </ul>
             </div>
-            <div class="footer__section">
-                <h4>Kết nối với chúng tôi</h4>
-                <div class="footer__social">
-                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                </div>
+            <div>
+                <h2>Kết nối với chúng tôi</h2>
+                <ul>
+                    <li><a href="https://www.facebook.com/youreyesstore" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> youreyesstore</a></li>
+                    <li><a href="https://www.tiktok.com/@anhbankinh" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @anhbankinh</a></li>
+                    <li><a href="https://www.instagram.com/kinhmat.youreyes" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> kinhmat.youreyes</a></li>
+                </ul>
             </div>
         </div>
-        <div class="footer__bottom">
-            <p>&copy; 2024 Công ty của bạn. Tất cả các quyền được bảo lưu.</p>
-        </div>
-    </footer>    
-    </div>
-
+        <p class="container footer__bottom">&copy; 2024 Kính Mắt Your Eyes. Tất cả các quyền được bảo lưu.</p>
+    </footer>
 
     <script src="asset/js/slider.js"></script>
     <script src="asset/js/products.js"></script>

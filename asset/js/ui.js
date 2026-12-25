@@ -1,282 +1,139 @@
-document.addEventListener('DOMContentLoaded', () => {
-    setupFilterControls();
-    setupHeaderLinks();
-    setupWishlistBadge();
-    openCheckoutFromQuery();
-});
-
-function setupFilterControls() {
-    const searchInput = document.getElementById('searchInput');
-    const searchButton = document.querySelector('.search-btn');
-    const categoryFilter = document.getElementById('categoryFilter');
-    const priceFilter = document.getElementById('priceFilter');
-    const sortFilter = document.getElementById('sortFilter');
-    const resetButton = document.getElementById('resetFiltersBtn');
-
-    if (searchButton && searchInput) {
-        searchButton.addEventListener('click', applyFilters);
-        searchInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                applyFilters();
-            }
-        });
-    }
-
-    if (categoryFilter) categoryFilter.addEventListener('change', applyFilters);
-    if (priceFilter) priceFilter.addEventListener('change', applyFilters);
-    if (sortFilter) sortFilter.addEventListener('change', applyFilters);
-
-    if (resetButton) {
-        resetButton.addEventListener('click', () => {
-            if (categoryFilter) categoryFilter.value = 'all';
-            if (priceFilter) priceFilter.value = 'all';
-            if (sortFilter) sortFilter.value = 'default';
-            if (searchInput) searchInput.value = '';
-            applyFilters();
-        });
-    }
-}
-
-function setupHeaderLinks() {
-    const cartLink = document.querySelector('.cart-link');
-    const wishlistLink = document.querySelector('.wishlist-link');
-
-    if (cartLink) {
-        cartLink.addEventListener('click', (event) => {
-            event.preventDefault();
-            openCart();
-        });
-    }
-
-    if (wishlistLink) {
-        wishlistLink.addEventListener('click', (event) => {
-            event.preventDefault();
-            openWishlist();
-        });
-    }
-}
-
-function setupWishlistBadge() {
-    const badge = document.querySelector('.wishlist-badge');
-    if (badge) {
-        badge.textContent = String(wishlist.getCount());
-    }
-
-    wishlist.subscribe(() => {
-        const currentBadge = document.querySelector('.wishlist-badge');
-        if (currentBadge) {
-            currentBadge.textContent = String(wishlist.getCount());
-        }
-    });
-}
-
-function openCheckoutFromQuery() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('checkout') !== '1') return;
-
-    setTimeout(() => openCheckout(), 150);
-
-    params.delete('checkout');
-    const query = params.toString();
-    const cleanUrl = query ? `${location.pathname}?${query}` : location.pathname;
-    history.replaceState({}, '', cleanUrl);
-}
-
 class CartUI {
     constructor() {
-        this.build();
-    }
+        this.dialog = createDialog('cartModal', 'Giỏ hàng',
+            '<h2>Giỏ hàng của bạn</h2><div id="cartContent"></div>');
+        this.content = document.getElementById('cartContent');
 
-    build() {
-        const html = `
-        <div id="cartModal" class="modal" style="display:none;">
-            <div class="modal-content modal-lg">
-                <button class="modal-close" id="cartClose">&times;</button>
-                <div class="modal-body"><h2>Gio hang cua ban</h2><div id="cartContent" class="cart-content"></div></div>
-            </div>
-        </div>`;
-        document.body.insertAdjacentHTML('beforeend', html);
-        const modal = document.getElementById('cartModal');
-        document.getElementById('cartClose').addEventListener('click', () => this.close());
-        modal.addEventListener('click', (e) => { if (e.target === modal) this.close(); });
+        cart.subscribe(() => this.render());
+        this.content.addEventListener('click', (event) => this.handleClick(event));
+        this.content.addEventListener('change', (event) => {
+            cart.updateQuantity(event.target.dataset.id, event.target.value);
+        });
     }
 
     open() {
-        const el = document.getElementById('cartContent');
-        if (!cart.items.length) {
-            el.innerHTML = '<p class="empty-cart">Gio hang dang trong</p>';
-        } else {
-            el.innerHTML = this.buildCartHtml();
-            this.bindCartActions(el);
-        }
+        this.render();
+        this.dialog.showModal();
+    }
 
-        document.getElementById('cartModal').style.display = 'flex';
-        document.body.classList.add('modal-open');
+    render() {
+        // Vẽ lại sẽ làm mất focus, nên trả focus về đúng nút vừa bấm.
+        const { action, id } = document.activeElement?.dataset || {};
+        this.content.innerHTML = cart.items.length
+            ? this.buildCartHtml()
+            : '<p class="empty-state">Giỏ hàng đang trống.</p>';
+
+        if (action && this.dialog.open) {
+            const sameButton = this.content.querySelector(`[data-action="${action}"][data-id="${id}"]:enabled`);
+            (sameButton || this.dialog.querySelector('.modal-close')).focus();
+        }
     }
 
     buildCartHtml() {
         const itemsHtml = cart.items.map((item) => `
-            <div class="cart-item">
-                <img src="${item.image}" alt="${item.title}">
-                <div class="cart-item-info">
-                    <h4>${item.title}</h4>
-                    <p class="price">${formatPrice(item.price)}</p>
+            <li class="line-item">
+                <img src="${item.image}" alt="">
+                <div class="line-item-info">
+                    <h3>${item.title}</h3>
+                    <p>${formatPrice(item.price)}</p>
                 </div>
-                <div class="cart-item-actions">
-                    <button class="qty-btn qty-minus" data-id="${item.id}">-</button>
-                    <input class="qty-input" data-id="${item.id}" value="${item.quantity}" type="number" min="1">
-                    <button class="qty-btn qty-plus" data-id="${item.id}">+</button>
-                    <button class="btn btn-danger btn-remove" data-id="${item.id}">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
+                <div class="quantity">
+                    <button type="button" data-action="minus" data-id="${item.id}" aria-label="Giảm số lượng" ${item.quantity === 1 ? 'disabled' : ''}>−</button>
+                    <input type="number" min="1" value="${item.quantity}" data-id="${item.id}" aria-label="Số lượng">
+                    <button type="button" data-action="plus" data-id="${item.id}" aria-label="Tăng số lượng">+</button>
                 </div>
-                <div class="cart-item-total">${formatPrice(item.price * item.quantity)}</div>
-            </div>
-        `).join('');
+                <p class="line-item-total">${formatPrice(item.price * item.quantity)}</p>
+                <button type="button" class="btn-icon" data-action="remove" data-id="${item.id}" aria-label="Xóa ${item.title}">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </li>`).join('');
 
         return `
-            <div class="cart-items">${itemsHtml}</div>
-            <div class="cart-summary">
-                <div class="summary-row"><span>Tam tinh:</span><span>${formatPrice(cart.getTotal())}</span></div>
-                <div class="summary-row"><span>Phi van chuyen:</span><span>30,000₫</span></div>
-                <div class="summary-row total"><span>Tong cong:</span><span>${formatPrice(cart.getTotal() + 30000)}</span></div>
-            </div>
-            <div class="cart-actions">
-                <button class="btn btn-secondary" id="closeCartBtn">Tiep tuc mua sam</button>
-                <button class="btn btn-primary" id="goCheckoutBtn"><i class="fa-solid fa-credit-card"></i> Thanh toan</button>
-            </div>
-        `;
+            <ul class="line-items">${itemsHtml}</ul>
+            ${buildTotalsHtml()}
+            <div class="action-row action-row-end">
+                <button type="button" class="btn btn-secondary" data-close>Tiếp tục mua sắm</button>
+                <button type="button" class="btn btn-primary" data-action="checkout">Thanh toán</button>
+            </div>`;
     }
 
-    bindCartActions(container) {
-        container.querySelectorAll('.qty-minus').forEach((button) => {
-            button.addEventListener('click', () => {
-                const id = button.dataset.id;
-                const input = container.querySelector(`.qty-input[data-id="${id}"]`);
-                cart.updateQuantity(id, (parseInt(input.value) || 1) - 1);
-                this.open();
-            });
-        });
+    handleClick(event) {
+        const button = event.target.closest('[data-action]');
+        if (!button) return;
 
-        container.querySelectorAll('.qty-plus').forEach((button) => {
-            button.addEventListener('click', () => {
-                const id = button.dataset.id;
-                const input = container.querySelector(`.qty-input[data-id="${id}"]`);
-                cart.updateQuantity(id, (parseInt(input.value) || 1) + 1);
-                this.open();
-            });
-        });
+        const { action, id } = button.dataset;
+        const item = cart.items.find((cartItem) => cartItem.id === Number(id));
 
-        container.querySelectorAll('.qty-input').forEach((input) => {
-            input.addEventListener('change', () => {
-                cart.updateQuantity(input.dataset.id, input.value);
-                this.open();
-            });
-        });
-
-        container.querySelectorAll('.btn-remove').forEach((button) => {
-            button.addEventListener('click', () => {
-                cart.removeItem(button.dataset.id);
-                this.open();
-            });
-        });
-
-        document.getElementById('closeCartBtn').addEventListener('click', () => this.close());
-        document.getElementById('goCheckoutBtn').addEventListener('click', () => openCheckout());
-    }
-
-    close() {
-        document.getElementById('cartModal').style.display = 'none';
-        document.body.classList.remove('modal-open');
+        if (action === 'minus') cart.updateQuantity(id, item.quantity - 1);
+        if (action === 'plus') cart.updateQuantity(id, item.quantity + 1);
+        if (action === 'remove') cart.removeItem(id);
+        if (action === 'checkout') {
+            this.dialog.close();
+            openCheckout();
+        }
     }
 }
 
 class WishlistUI {
     constructor() {
-        this.build();
-    }
+        this.dialog = createDialog('wishlistModal', 'Danh sách yêu thích',
+            '<h2>Danh sách yêu thích</h2><div id="wishlistContent"></div>');
+        this.content = document.getElementById('wishlistContent');
 
-    build() {
-        const html = `
-        <div id="wishlistModal" class="modal" style="display:none;">
-            <div class="modal-content modal-lg">
-                <button class="modal-close" id="wishlistClose">&times;</button>
-                <div class="modal-body"><h2>Danh sach yeu thich</h2><div id="wishlistContent" class="wishlist-content"></div></div>
-            </div>
-        </div>`;
-        document.body.insertAdjacentHTML('beforeend', html);
-        const modal = document.getElementById('wishlistModal');
-        document.getElementById('wishlistClose').addEventListener('click', () => this.close());
-        modal.addEventListener('click', (e) => { if (e.target === modal) this.close(); });
+        wishlist.subscribe(() => this.render());
+        this.content.addEventListener('click', (event) => {
+            const button = event.target.closest('.remove-from-wishlist');
+            if (!button) return;
+            wishlist.removeItem(button.dataset.id);
+            this.dialog.querySelector('.modal-close').focus();
+        });
     }
 
     open() {
-        const content = document.getElementById('wishlistContent');
-        const list = wishlist.getAll();
-        if (!list.length) {
-            content.innerHTML = '<p class="empty-wishlist">Danh sach yeu thich dang trong</p>';
-        } else {
-            content.innerHTML = this.buildWishlistHtml(list);
-            this.bindWishlistActions(content);
-        }
-
-        document.getElementById('wishlistModal').style.display = 'flex';
-        document.body.classList.add('modal-open');
+        this.render();
+        this.dialog.showModal();
     }
 
-    buildWishlistHtml(list) {
-        const itemsHtml = list.map((item) => `
-            <div class="wishlist-item">
-                <img src="${item.image}" alt="${item.title}">
-                <div class="wishlist-item-info">
-                    <h4>${item.title}</h4>
-                    <p class="price">${formatPrice(item.price)}</p>
+    render() {
+        const itemsHtml = wishlist.getAll().map((item) => `
+            <li class="line-item">
+                <img src="${item.image}" alt="">
+                <div class="line-item-info">
+                    <h3><a href="product-detail.html?productId=${item.id}">${item.title}</a></h3>
+                    <p>${formatPrice(item.price)}</p>
                 </div>
-                <div class="wishlist-item-actions">
-                    <button class="btn btn-small btn-primary add-from-wishlist" data-id="${item.id}">
-                        <i class="fa-solid fa-cart-shopping"></i> Them vao gio
-                    </button>
-                    <button class="btn btn-small btn-danger remove-from-wishlist" data-id="${item.id}">
-                        <i class="fa-solid fa-trash"></i>
-                    </button>
-                </div>
-            </div>
-        `).join('');
+                <button type="button" class="btn btn-secondary btn-add-to-cart" data-product-id="${item.id}">Thêm vào giỏ</button>
+                <button type="button" class="btn-icon remove-from-wishlist" data-id="${item.id}" aria-label="Xóa ${item.title}">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </li>`).join('');
 
-        return `<div class="wishlist-items">${itemsHtml}</div>`;
-    }
-
-    bindWishlistActions(container) {
-        container.querySelectorAll('.add-from-wishlist').forEach((button) => {
-            button.addEventListener('click', () => {
-                const product = getProductById(button.dataset.id);
-                if (product) {
-                    cart.addItem(product, 1);
-                }
-            });
-        });
-
-        container.querySelectorAll('.remove-from-wishlist').forEach((button) => {
-            button.addEventListener('click', () => {
-                wishlist.removeItem(button.dataset.id);
-                this.open();
-            });
-        });
-    }
-
-    close() {
-        document.getElementById('wishlistModal').style.display = 'none';
-        document.body.classList.remove('modal-open');
+        this.content.innerHTML = itemsHtml
+            ? `<ul class="line-items">${itemsHtml}</ul>`
+            : '<p class="empty-state">Chưa có sản phẩm yêu thích.</p>';
     }
 }
 
-let cartUI;
-let wishlistUI;
-document.addEventListener('DOMContentLoaded', () => {
-    cartUI = new CartUI();
-    wishlistUI = new WishlistUI();
-});
+function setupMobileMenu() {
+    const toggle = document.querySelector('.menu-toggle');
+    const header = document.querySelector('.header');
 
-function openCart() { if (cartUI) cartUI.open(); }
-function closeCartModal() { if (cartUI) cartUI.close(); }
-function openWishlist() { if (wishlistUI) wishlistUI.open(); }
+    function setOpen(isOpen) {
+        header.classList.toggle('menu-open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    document.querySelector('.header__nav').addEventListener('click', (event) => {
+        if (event.target.closest('a')) setOpen(false);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const cartUI = new CartUI();
+    const wishlistUI = new WishlistUI();
+
+    document.querySelector('.cart-link').addEventListener('click', () => cartUI.open());
+    document.querySelector('.wishlist-link').addEventListener('click', () => wishlistUI.open());
+    setupMobileMenu();
+});

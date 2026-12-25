@@ -19,16 +19,16 @@ Trang chi tiết sản phẩm dùng tham số `productId`:
 
 - `index.html`: Trang chính.
 - `product-detail.html`: Trang chi tiết sản phẩm.
-- `asset/css/main.css`: CSS nền của giao diện cũ.
-- `asset/css/features.css`: CSS cho các tính năng mới (modal, cart, filter, checkout...).
+- `asset/css/main.css`: CSS nền dùng chung cho mọi trang.
+- `asset/css/features.css`: CSS cho sản phẩm, bộ lọc, biểu mẫu, hộp thoại.
 - `asset/css/product.css`: CSS riêng cho trang chi tiết.
 - `asset/js/products.js`: Dữ liệu sản phẩm + hàm tiện ích.
 - `asset/js/filter.js`: Render danh sách sản phẩm, tìm kiếm, lọc, sắp xếp.
 - `asset/js/cart.js`: Logic giỏ hàng.
 - `asset/js/wishlist.js`: Logic yêu thích.
-- `asset/js/modal.js`: Modal xem nhanh sản phẩm.
+- `asset/js/modal.js`: Hộp thoại dùng chung, thông báo, xem nhanh.
 - `asset/js/checkout.js`: Luồng thanh toán.
-- `asset/js/ui.js`: Gắn sự kiện UI tổng.
+- `asset/js/ui.js`: Giao diện giỏ hàng, yêu thích, menu di động.
 - `asset/js/product-detail.js`: Logic trang chi tiết.
 
 ## 3) Thứ tự script cần giữ
@@ -47,6 +47,8 @@ Trong `index.html`, script nên được load theo thứ tự này để tránh 
 <script src="asset/js/animations.js"></script>
 <script src="asset/js/ui.js"></script>
 ```
+
+Trang `product-detail.html` cũng cần giữ thứ tự: `products`, `cart`, `wishlist`, `modal`, `filter`, `checkout`, `animations`, `ui`, `product-detail`.
 
 Nếu bạn đổi thứ tự, dễ gặp lỗi kiểu “hàm chưa được định nghĩa”.
 

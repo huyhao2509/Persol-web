@@ -27,8 +27,10 @@ Persol-web/
       ui.js
       product-detail.js
     img/
-    font/
+  tests/
+    logic.test.js
   docs/
+    PROJECT_SUMMARY.md
     SETUP_GUIDE.md
 ```
 
@@ -44,8 +46,14 @@ Persol-web/
 - Modal xem nhanh sản phẩm.
 - Giỏ hàng và danh sách yêu thích.
 - Thanh toán cơ bản.
-- Form liên hệ.
+- Form liên hệ (mở ứng dụng email của khách).
 - Trang chi tiết theo `productId`.
+
+## Kiểm tra logic
+
+```bash
+node --test
+```
 
 ## Ghi chú
 
